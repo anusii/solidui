@@ -28,7 +28,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:solidui/src/models/file_item.dart';
 
@@ -83,9 +83,8 @@ class FileListItem extends StatelessWidget {
               // Apply selection highlighting using theme colours.
               decoration: BoxDecoration(
                 color: isSelected
-                    ? Theme.of(
-                        context,
-                      ).colorScheme.primary.withValues(alpha: 0.1)
+                    ? Theme.of(context).colorScheme.primary
+                          .withValues(alpha: 0.1)
                     : Theme.of(context).cardColor,
                 borderRadius: BorderRadius.circular(8.0),
               ),
@@ -113,7 +112,6 @@ class FileListItem extends StatelessWidget {
                   const SizedBox(width: 8),
 
                   // Show file icon only if width permits.
-
                   if (constraints.maxWidth > 40)
                     Icon(
                       Icons.insert_drive_file,
@@ -122,12 +120,10 @@ class FileListItem extends StatelessWidget {
                     ),
 
                   // Responsive spacing after icon.
-
                   if (constraints.maxWidth > 40)
                     SizedBox(width: constraints.maxWidth < 100 ? 4 : 12),
 
                   // File information column.
-
                   Expanded(
                     child: Column(
                       mainAxisSize: MainAxisSize.min,
@@ -145,14 +141,14 @@ class FileListItem extends StatelessWidget {
                         ),
 
                         // Show modification date if width permits.
-
                         if (constraints.maxWidth > 150)
                           Text(
                             'Modified: ${file.dateModified.toString().split('.')[0]}',
                             style: TextStyle(
-                              color: Theme.of(
-                                context,
-                              ).textTheme.bodySmall?.color,
+                              color: Theme.of(context)
+                                  .textTheme
+                                  .bodySmall
+                                  ?.color,
                               fontSize: 12,
                             ),
                             overflow: TextOverflow.ellipsis,

@@ -31,7 +31,7 @@
 library;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 const String appTitle = 'DemoPod - Solid Pod Demonstrator';
 

@@ -31,7 +31,7 @@ library;
 
 // ignore_for_file: public_member_api_docs
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 
 import 'package:markdown_tooltip/markdown_tooltip.dart';
@@ -141,7 +141,8 @@ class SolidLoginActions {
     // promotes `snap` to non-null for the content builder below.
 
     final isSnapDenial = snap != null && isSnapKeyringDenial(msg, snap);
-    final connectCommand = 'sudo snap connect '
+    final connectCommand =
+        'sudo snap connect '
         '$snap:password-manager-service';
 
     return showDialog<void>(
@@ -160,19 +161,19 @@ class SolidLoginActions {
               : Text(
                   isKeyringLocked
                       ? 'Your system keyring is locked, so saved login '
-                          'credentials cannot be read.\n\n'
-                          'On Linux, unlock the GNOME keyring and try again:\n\n'
-                          '  • Install the keyring tools:\n'
-                          '      sudo apt install gnome-keyring seahorse\n\n'
-                          '  • Open Seahorse (Passwords and Keys), then\n'
-                          '    File → New → Password Keyring, name it "Login",\n'
-                          '    and set a blank password (or your login password).\n\n'
-                          'After that the keyring unlocks automatically when you '
-                          'log in, and the app can store and read your '
-                          'credentials.'
+                            'credentials cannot be read.\n\n'
+                            'On Linux, unlock the GNOME keyring and try again:\n\n'
+                            '  • Install the keyring tools:\n'
+                            '      sudo apt install gnome-keyring seahorse\n\n'
+                            '  • Open Seahorse (Passwords and Keys), then\n'
+                            '    File → New → Password Keyring, name it "Login",\n'
+                            '    and set a blank password (or your login password).\n\n'
+                            'After that the keyring unlocks automatically when you '
+                            'log in, and the app can store and read your '
+                            'credentials.'
                       : 'The app could not read or write the system secure '
-                          'storage, so login cannot continue.\n\n'
-                          'Details:\n$msg',
+                            'storage, so login cannot continue.\n\n'
+                            'Details:\n$msg',
                   style: const TextStyle(fontSize: 13, height: 1.5),
                 ),
         ),
@@ -233,8 +234,7 @@ class SolidLoginActions {
                 ),
               ),
               MarkdownTooltip(
-                message:
-                    '**Copy**\n\nCopy the command to the clipboard, to paste into a terminal.',
+                message: '**Copy**\n\nCopy the command to the clipboard, to paste into a terminal.',
                 child: IconButton(
                   icon: const Icon(Icons.copy, size: 18),
                   onPressed: () async {
@@ -286,9 +286,9 @@ class SolidLoginActions {
     required VoidCallback updateDialogCanceledState,
     required LoginSnackbar showSnackbar,
     required bool staySignedIn,
-    required final String clientId,
-    required final List<String> redirectUris,
-    final List<String> postLogoutRedirectUris = const [],
+    required String clientId,
+    required List<String> redirectUris,
+    List<String> postLogoutRedirectUris = const [],
   }) async {
     // When the user has opted out of staying signed in, discard any existing
     // cached session immediately so browser authentication is always

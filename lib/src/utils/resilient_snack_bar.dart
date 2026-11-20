@@ -28,7 +28,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Signature for the snack-bar reporter used to surface an async action's
 /// outcome back to the caller's UI.
@@ -54,16 +54,17 @@ typedef NotifySnackBar = void Function(
 /// purchase or permission-grant result that resolves after the dialog that
 /// started it has already closed).
 
-NotifySnackBar makeResilientSnackBar(ScaffoldMessengerState messenger) => (
+NotifySnackBar makeResilientSnackBar(ScaffoldMessengerState messenger) =>
+    (
       String message,
       Color backgroundColor, {
       Duration duration = const Duration(seconds: 4),
     }) {
       SnackBar build() => SnackBar(
-            content: Text(message),
-            backgroundColor: backgroundColor,
-            duration: duration,
-          );
+        content: Text(message),
+        backgroundColor: backgroundColor,
+        duration: duration,
+      );
       try {
         messenger.showSnackBar(build());
       } on Object catch (_) {

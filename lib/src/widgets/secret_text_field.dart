@@ -28,7 +28,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:form_builder_validators/form_builder_validators.dart';
@@ -117,7 +117,6 @@ class _SecretTextFieldState extends State<SecretTextField> {
             }),
 
             // Does not participate in focus traversal (ignore TAB key).
-
             focusNode: FocusNode(skipTraversal: true),
           )
         : null;
@@ -138,9 +137,9 @@ class _SecretTextFieldState extends State<SecretTextField> {
       // shows while typing: TextInputType.visiblePassword disables the input
       // method's character preview without affecting obscureText behaviour.
       // Plain-text fields use the standard text keyboard.
-
-      keyboardType:
-          widget.obscure ? TextInputType.visiblePassword : TextInputType.text,
+      keyboardType: widget.obscure
+          ? TextInputType.visiblePassword
+          : TextInputType.text,
       enableSuggestions: false,
       autocorrect: false,
       decoration: InputDecoration(
@@ -154,10 +153,10 @@ class _SecretTextFieldState extends State<SecretTextField> {
 
       // ENTER submits the field rather than being ignored, so a keyboard user
       // need not reach for the dialog's button.
-
       textInputAction: widget.onSubmitted == null ? null : TextInputAction.done,
-      onSubmitted:
-          widget.onSubmitted == null ? null : (_) => widget.onSubmitted!(),
+      onSubmitted: widget.onSubmitted == null
+          ? null
+          : (_) => widget.onSubmitted!(),
     );
   }
 }

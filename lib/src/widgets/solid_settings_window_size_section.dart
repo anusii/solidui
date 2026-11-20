@@ -28,7 +28,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import 'package:markdown_tooltip/markdown_tooltip.dart';
@@ -140,23 +140,21 @@ class SolidSettingsWindowSizeSectionState
 
   @override
   Widget build(BuildContext context) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      const Text('The size of the app window on the desktop, in pixels.'),
+      const SizedBox(height: 16),
+      Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text(
-            'The size of the app window on the desktop, in pixels.',
-          ),
-          const SizedBox(height: 16),
-          Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Expanded(child: _field('Width', _width, _widthError)),
-              const SizedBox(width: 16),
-              Expanded(child: _field('Height', _height, _heightError)),
-            ],
-          ),
-          const SizedBox(height: 8),
-          MarkdownTooltip(
-            message: '''
+          Expanded(child: _field('Width', _width, _widthError)),
+          const SizedBox(width: 16),
+          Expanded(child: _field('Height', _height, _heightError)),
+        ],
+      ),
+      const SizedBox(height: 8),
+      MarkdownTooltip(
+        message: '''
 
             **Remember the size**
 
@@ -165,41 +163,40 @@ class SolidSettingsWindowSizeSectionState
             set here however you resize it in between.
 
             ''',
-            child: SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: const Text('Remember the size between sessions'),
-              value: _remember,
-              onChanged: (value) => setState(() => _remember = value),
-            ),
-          ),
-        ],
-      );
+        child: SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: const Text('Remember the size between sessions'),
+          value: _remember,
+          onChanged: (value) => setState(() => _remember = value),
+        ),
+      ),
+    ],
+  );
 
   Widget _field(
     String label,
     TextEditingController controller,
     String? errorText,
-  ) =>
-      TextField(
-        controller: controller,
-        keyboardType: TextInputType.number,
-        inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-        decoration: InputDecoration(
-          border: const OutlineInputBorder(),
-          isDense: true,
-          labelText: label,
-          errorText: errorText,
-        ),
-        // Clear the mark as soon as the user starts to fix it.
-        onChanged: (_) {
-          if (errorText == null) return;
-          setState(() {
-            if (controller == _width) {
-              _widthError = null;
-            } else {
-              _heightError = null;
-            }
-          });
-        },
-      );
+  ) => TextField(
+    controller: controller,
+    keyboardType: TextInputType.number,
+    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+    decoration: InputDecoration(
+      border: const OutlineInputBorder(),
+      isDense: true,
+      labelText: label,
+      errorText: errorText,
+    ),
+    // Clear the mark as soon as the user starts to fix it.
+    onChanged: (_) {
+      if (errorText == null) return;
+      setState(() {
+        if (controller == _width) {
+          _widthError = null;
+        } else {
+          _heightError = null;
+        }
+      });
+    },
+  );
 }

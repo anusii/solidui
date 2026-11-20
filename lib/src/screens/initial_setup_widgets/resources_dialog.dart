@@ -28,7 +28,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:solidui/src/screens/initial_setup_widgets/resource_list_view.dart';
 

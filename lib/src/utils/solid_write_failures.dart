@@ -72,11 +72,13 @@ class SolidWriteFailures {
   /// reported, and nothing is waiting to catch it.
 
   static void watch(Future<Object?> write, {String? during}) {
-    write.then((result) {
-      if (result is String && result.isNotEmpty) _record(during, result);
-    }).catchError((Object error) {
-      _record(during, error.toString());
-    });
+    write
+        .then((result) {
+          if (result is String && result.isNotEmpty) _record(during, result);
+        })
+        .catchError((Object error) {
+          _record(during, error.toString());
+        });
   }
 
   /// Reports [error] when it describes a real failure, for a write the caller

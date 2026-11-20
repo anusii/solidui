@@ -30,7 +30,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:solidui/src/utils/solid_alert.dart';
 import 'package:solidui/src/widgets/grant_permission_form.dart';
@@ -196,10 +196,10 @@ class _ShareResourceButtonState extends State<ShareResourceButton> {
       // theme elevated button colour, or the elevated button default.
       style: widget.buttonColor != null
           ? Theme.of(context).elevatedButtonTheme.style?.copyWith(
-                backgroundColor: WidgetStateProperty.all<Color>(
-                  widget.buttonColor!,
-                ),
-              )
+              backgroundColor: WidgetStateProperty.all<Color>(
+                widget.buttonColor!,
+              ),
+            )
           : Theme.of(context).elevatedButtonTheme.style,
       onPressed: () async {
         // Resolve resource name: use first of resourceNames if set,

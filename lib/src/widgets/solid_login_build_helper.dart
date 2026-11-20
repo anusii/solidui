@@ -30,7 +30,7 @@ library;
 
 import 'dart:async' show unawaited;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:markdown_tooltip/markdown_tooltip.dart';
 
@@ -60,9 +60,7 @@ class SolidLoginBuildHelper {
           final serverUrl = webIdController.text.trim().isNotEmpty
               ? webIdController.text.trim()
               : SolidConfig.defaultServerUrl;
-          unawaited(
-            createAccountPopup(context, child, serverUrl: serverUrl),
-          );
+          unawaited(createAccountPopup(context, child, serverUrl: serverUrl));
         },
         focusNode: focusNode,
       ),

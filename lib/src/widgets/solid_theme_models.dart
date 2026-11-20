@@ -30,7 +30,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
 
 import 'package:solidui/src/widgets/solid_preferences_models.dart';
@@ -147,7 +147,8 @@ class SolidThemeToggleConfig {
     ThemeMode themeMode, [
     SolidThemeModeConfig? modeConfig,
   ]) {
-    final enabledModes = modeConfig?.enabledModes ??
+    final enabledModes =
+        modeConfig?.enabledModes ??
         [ThemeMode.system, ThemeMode.light, ThemeMode.dark];
     final smartToggle = modeConfig?.smartToggle ?? true;
 

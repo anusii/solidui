@@ -30,7 +30,13 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+
+// 20261121 gjw editable is still built on package:flutter/material.dart, so
+// its focusedBorder takes that library's InputBorder, not material_ui's.
+
+// ignore: deprecated_member_use
+import 'package:flutter/material.dart' as fm show OutlineInputBorder;
 
 import 'package:editable/editable.dart';
 import 'package:solidpod/solidpod.dart' show isUserLoggedIn, writePod;
@@ -286,7 +292,7 @@ class _KeyValueEditState extends State<KeyValueEdit> {
                 tdEditableMaxLines: 100, // don't limit and allow data to wrap
                 tdPaddingTop: 5,
                 tdPaddingBottom: 5,
-                focusedBorder: const OutlineInputBorder(
+                focusedBorder: const fm.OutlineInputBorder(
                   borderSide: BorderSide(color: Colors.blue),
                   borderRadius: BorderRadius.zero,
                 ),

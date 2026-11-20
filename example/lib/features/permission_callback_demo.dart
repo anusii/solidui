@@ -28,7 +28,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:solidpod/solidpod.dart';
 import 'package:solidui/solidui.dart' show GrantPermissionUi, SolidScaffold;

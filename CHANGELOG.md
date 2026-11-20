@@ -14,6 +14,10 @@ The package is available from
 
 [//]: # (au]&#40;https://solidcommunity.au/docs/solidui&#41;)
 
+## 2.0 Material UI
+
++ Migrate to material_ui so apps must migrate with it [2.0.0 20261121 gjw]
+
 ## 1.5 Login and Register
 
 + Login stays put, key status now shown before it [1.5.15 20261028 gjw]

@@ -28,7 +28,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:markdown_tooltip/markdown_tooltip.dart';
 
@@ -95,8 +95,9 @@ class SolidNavBottomBar extends StatelessWidget {
             children: overflowIndices.map((index) {
               final tab = tabs[index];
               final isSelected = index == selectedIndex;
-              final tileColor =
-                  isSelected ? cs.primary : (tab.color ?? cs.onSurfaceVariant);
+              final tileColor = isSelected
+                  ? cs.primary
+                  : (tab.color ?? cs.onSurfaceVariant);
 
               return ListTile(
                 leading: tab.buildIcon(
@@ -213,7 +214,6 @@ class SolidNavBottomBar extends StatelessWidget {
               // An empty tooltip turns off the destination's own plain one,
               // the label repeated, which otherwise showed alongside the
               // Markdown tooltip on the icon. Kept where a tab has none.
-
               tooltip: (tabs[index].tooltip ?? tabs[index].message) == null
                   ? null
                   : '',

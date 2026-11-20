@@ -32,7 +32,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// The `Languages` class provides a collection of language codes.
 

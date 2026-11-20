@@ -28,7 +28,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:solidpod/solidpod.dart';
 
@@ -194,50 +194,49 @@ class _PermissionPageState extends State<PermissionPage> {
   }
 
   Widget _buildViewPermission(BuildContext context) => Padding(
-        padding: const EdgeInsets.all(10),
-        child: LayoutBuilder(
-          builder: (context, constraints) => ViewPermission(
-            resourceNames: widget.resourceNames,
-            permDataFile: _permDataFile,
-            selectedResourceName: _selectedResourceName,
-            noPermissionHistory: _noPermissionHistory,
-            isFile: widget.isFile,
-            isExternalRes: widget.isExternalRes,
-            showFullPath: _showFullPath,
-            showTitle: _showTitle,
-            titleData: widget.titleData,
-            showCurrentPermOnly: _showCurrentPermOnly,
-            permDataMap: _permDataMap,
-            ownerWebId: _ownerWebId,
-            granterWebId: _granterWebId,
-            permHistoryList: _permHistoryList,
-            constraints: constraints,
-            updatePermissionsFunction: (
-              name, {
-              isFile = true,
-              isExternalRes = false,
-              silent = false,
-            }) async =>
-                _loadPermissions(name, silent: silent),
-            onSelectedResource: (name) async => _loadPermissions(name),
-            onShowCurrentPermOnlyChanged: (value) {
-              setState(() {
-                _showCurrentPermOnly = value;
-                if (!value) {
-                  _permHistoryList = _unFilteredPermHistoryList;
-                  _searchCurrPermKeyword = '';
-                }
-              });
-            },
-            onSearchHistPermissions: _searchHistPermissions,
-            onSearchCurrPermissions: (keyword) =>
-                setState(() => _searchCurrPermKeyword = keyword),
-            searchCurrPermKeyword: _searchCurrPermKeyword,
-            onShowFullPathChanged: (v) => setState(() => _showFullPath = v),
-            onShowTitleChanged: (v) => setState(() => _showTitle = v),
-          ),
-        ),
-      );
+    padding: const EdgeInsets.all(10),
+    child: LayoutBuilder(
+      builder: (context, constraints) => ViewPermission(
+        resourceNames: widget.resourceNames,
+        permDataFile: _permDataFile,
+        selectedResourceName: _selectedResourceName,
+        noPermissionHistory: _noPermissionHistory,
+        isFile: widget.isFile,
+        isExternalRes: widget.isExternalRes,
+        showFullPath: _showFullPath,
+        showTitle: _showTitle,
+        titleData: widget.titleData,
+        showCurrentPermOnly: _showCurrentPermOnly,
+        permDataMap: _permDataMap,
+        ownerWebId: _ownerWebId,
+        granterWebId: _granterWebId,
+        permHistoryList: _permHistoryList,
+        constraints: constraints,
+        updatePermissionsFunction: (
+          name, {
+          isFile = true,
+          isExternalRes = false,
+          silent = false,
+        }) async => _loadPermissions(name, silent: silent),
+        onSelectedResource: (name) async => _loadPermissions(name),
+        onShowCurrentPermOnlyChanged: (value) {
+          setState(() {
+            _showCurrentPermOnly = value;
+            if (!value) {
+              _permHistoryList = _unFilteredPermHistoryList;
+              _searchCurrPermKeyword = '';
+            }
+          });
+        },
+        onSearchHistPermissions: _searchHistPermissions,
+        onSearchCurrPermissions: (keyword) =>
+            setState(() => _searchCurrPermKeyword = keyword),
+        searchCurrPermKeyword: _searchCurrPermKeyword,
+        onShowFullPathChanged: (v) => setState(() => _showFullPath = v),
+        onShowTitleChanged: (v) => setState(() => _showTitle = v),
+      ),
+    ),
+  );
 
   @override
   Widget build(BuildContext context) {

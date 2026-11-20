@@ -30,7 +30,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:markdown_tooltip/markdown_tooltip.dart';
 
@@ -147,7 +147,7 @@ class SolidNavBar extends StatelessWidget {
                     color: isSelected
                         ? cs.primary
                         : (tab.color ??
-                            cs.onSurfaceVariant.withValues(alpha: 0.7)),
+                              cs.onSurfaceVariant.withValues(alpha: 0.7)),
                     selected: isSelected,
                   );
 

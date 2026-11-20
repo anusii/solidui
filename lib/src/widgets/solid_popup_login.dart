@@ -28,7 +28,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:solidpod/solidpod.dart'
@@ -129,10 +129,7 @@ class _SolidPopupLoginState extends State<SolidPopupLogin> {
       if (!context.mounted) return false;
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(message),
-          duration: const Duration(seconds: 5),
-        ),
+        SnackBar(content: Text(message), duration: const Duration(seconds: 5)),
       );
 
       return false;

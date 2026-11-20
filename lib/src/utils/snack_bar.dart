@@ -30,7 +30,7 @@ library;
 
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:gap/gap.dart';
 
@@ -73,11 +73,7 @@ void showSnackBar(
 }) {
   if (!context.mounted) return;
   ScaffoldMessenger.of(context).showSnackBar(
-    SnackBar(
-      content: Text(msg),
-      backgroundColor: bgColor,
-      duration: duration,
-    ),
+    SnackBar(content: Text(msg), backgroundColor: bgColor, duration: duration),
   );
 }
 
@@ -152,31 +148,30 @@ SnackBar _positiveSnackBar(
   required Duration duration,
   String? actionLabel,
   VoidCallback? onAction,
-}) =>
-    SnackBar(
-      duration: duration,
-      backgroundColor: SnackBarColors.positive,
-      content: Row(
-        children: [
-          const Icon(
-            Icons.check_circle_outline,
-            size: 18,
-            color: SnackBarColors.ink,
-          ),
-          const Gap(12),
-          Expanded(
-            child: Text(
-              message,
-              style: const TextStyle(color: SnackBarColors.ink, fontSize: 14),
-            ),
-          ),
-        ],
+}) => SnackBar(
+  duration: duration,
+  backgroundColor: SnackBarColors.positive,
+  content: Row(
+    children: [
+      const Icon(
+        Icons.check_circle_outline,
+        size: 18,
+        color: SnackBarColors.ink,
       ),
-      action: (actionLabel != null && onAction != null)
-          ? SnackBarAction(
-              label: actionLabel,
-              textColor: SnackBarColors.ink,
-              onPressed: onAction,
-            )
-          : null,
-    );
+      const Gap(12),
+      Expanded(
+        child: Text(
+          message,
+          style: const TextStyle(color: SnackBarColors.ink, fontSize: 14),
+        ),
+      ),
+    ],
+  ),
+  action: (actionLabel != null && onAction != null)
+      ? SnackBarAction(
+          label: actionLabel,
+          textColor: SnackBarColors.ink,
+          onPressed: onAction,
+        )
+      : null,
+);

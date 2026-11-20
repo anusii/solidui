@@ -3,7 +3,7 @@
 ///
 /// flutter_form_builder 11.x builds its text field from `package:material_ui`,
 /// whose `debugCheckHasMaterial` looks for a `material_ui` `Material` ancestor
-/// by exact type. A host app built on `package:flutter/material.dart` supplies
+/// by exact type. A host app built on `package:material_ui/material_ui.dart` supplies
 /// the SDK's `Material`, which is a different class, so the assertion fails and
 /// the security key popup cannot be shown. This test pumps the field the way
 /// the app does — inside a Flutter `MaterialApp`/`Scaffold` — so that mismatch
@@ -17,7 +17,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:flutter_test/flutter_test.dart';

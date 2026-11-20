@@ -28,7 +28,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:solidui/src/widgets/change_key_dialog.dart' show changeKeyPopup;
 import 'package:solidui/src/widgets/solid_security_key_cache_dialogs.dart';
@@ -79,7 +79,7 @@ class SolidSecurityKeyManagerDialogs {
     TextEditingController confirmKeyController,
     Future<void> Function() onKeyChanged,
     Future<bool> Function(String key, String confirmKey)
-        handleSubmissionFunction,
+    handleSubmissionFunction,
   ) async {
     return showDialog(
       context: context,

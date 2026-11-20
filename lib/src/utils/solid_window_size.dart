@@ -223,9 +223,6 @@ class _SolidWindowSizeObserver extends WindowListener {
   @override
   void onWindowResize() {
     _settle?.cancel();
-    _settle = Timer(
-      const Duration(seconds: 1),
-      SolidWindowSize.save,
-    );
+    _settle = Timer(const Duration(seconds: 1), SolidWindowSize.save);
   }
 }

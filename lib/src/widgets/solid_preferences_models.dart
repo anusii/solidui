@@ -28,7 +28,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Represents an AppBar action item that can be reordered and configured
 /// for overflow behaviour.

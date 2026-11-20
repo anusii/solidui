@@ -28,7 +28,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:markdown_tooltip/markdown_tooltip.dart';
 import 'package:version_widget/version_widget.dart';
@@ -81,7 +81,8 @@ class SolidScaffoldHelpers {
     String versionToDisplay,
   ) {
     return MarkdownTooltip(
-      message: config.versionConfig!.tooltip ??
+      message:
+          config.versionConfig!.tooltip ??
           '**Version $versionToDisplay**\n\n'
               'Tap to view the changelog, if there is one.',
       child: VersionWidget(
@@ -89,7 +90,8 @@ class SolidScaffoldHelpers {
         changelogUrl: config.versionConfig!.changelogUrl,
         showVersion: config.versionConfig!.showVersion,
         showDate: config.versionConfig!.showDate,
-        userTextStyle: config.versionConfig!.appBarTextStyle ??
+        userTextStyle:
+            config.versionConfig!.appBarTextStyle ??
             config.versionConfig!.userTextStyle,
         showUpdateButton: config.versionConfig!.showUpdateButton,
         downloadUrl: config.versionConfig!.downloadUrl,
@@ -104,12 +106,11 @@ class SolidScaffoldHelpers {
     SolidThemeToggleConfig themeConfig,
     ThemeMode currentThemeMode,
     VoidCallback? themeToggleCallback,
-  ) =>
-      SolidThemeToggleHelpers.buildThemeToggleButton(
-        themeConfig,
-        currentThemeMode,
-        themeToggleCallback,
-      );
+  ) => SolidThemeToggleHelpers.buildThemeToggleButton(
+    themeConfig,
+    currentThemeMode,
+    themeToggleCallback,
+  );
 
   /// Builds the system mode icon with an 'A' badge.
 
@@ -129,19 +130,18 @@ class SolidScaffoldHelpers {
     bool isLoggedIn = true,
     bool hasInviteOthersInOverflow = false,
     SolidInviteOthersConfig? inviteConfig,
-  }) =>
-      SolidOverflowMenuHelpers.buildOverflowMenuItems(
-        config,
-        themeToggle,
-        currentThemeMode,
-        aboutConfig,
-        hasThemeToggleInOverflow,
-        hasAboutInOverflow,
-        hasLogoutInOverflow: hasLogoutInOverflow,
-        isLoggedIn: isLoggedIn,
-        hasInviteOthersInOverflow: hasInviteOthersInOverflow,
-        inviteConfig: inviteConfig,
-      );
+  }) => SolidOverflowMenuHelpers.buildOverflowMenuItems(
+    config,
+    themeToggle,
+    currentThemeMode,
+    aboutConfig,
+    hasThemeToggleInOverflow,
+    hasAboutInOverflow,
+    hasLogoutInOverflow: hasLogoutInOverflow,
+    isLoggedIn: isLoggedIn,
+    hasInviteOthersInOverflow: hasInviteOthersInOverflow,
+    inviteConfig: inviteConfig,
+  );
 
   /// Builds overflow icon buttons for wider screens.
 
@@ -155,10 +155,7 @@ class SolidScaffoldHelpers {
     double? narrowThreshold,
   }) {
     if (narrowThreshold != null) {
-      return WindowSize.isNarrow(
-        constraints,
-        narrowThreshold: narrowThreshold,
-      );
+      return WindowSize.isNarrow(constraints, narrowThreshold: narrowThreshold);
     }
     return WindowSize.isNarrow(constraints);
   }
@@ -246,12 +243,11 @@ class SolidScaffoldHelpers {
     bool usesInternalManagement,
     SolidThemeNotifier solidThemeNotifier,
     SolidThemeToggleConfig? themeToggle,
-  ) =>
-      SolidThemeToggleHelpers.getCurrentThemeMode(
-        usesInternalManagement,
-        solidThemeNotifier,
-        themeToggle,
-      );
+  ) => SolidThemeToggleHelpers.getCurrentThemeMode(
+    usesInternalManagement,
+    solidThemeNotifier,
+    themeToggle,
+  );
 
   /// Gets theme toggle callback.
 
@@ -259,12 +255,11 @@ class SolidScaffoldHelpers {
     bool usesInternalManagement,
     SolidThemeNotifier solidThemeNotifier,
     SolidThemeToggleConfig? themeToggle,
-  ) =>
-      SolidThemeToggleHelpers.getThemeToggleCallback(
-        usesInternalManagement,
-        solidThemeNotifier,
-        themeToggle,
-      );
+  ) => SolidThemeToggleHelpers.getThemeToggleCallback(
+    usesInternalManagement,
+    solidThemeNotifier,
+    themeToggle,
+  );
 
   /// Checks if uses internal management.
 

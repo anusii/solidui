@@ -28,7 +28,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:solidpod/solidpod.dart';
 
@@ -166,7 +166,7 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
     return Scaffold(
       appBar: defaltAppBar(),
       body: // One scrollable list
-          Column(
+      Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Container(
@@ -213,8 +213,7 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
                     ListView.builder(
                       itemCount: section.items.length,
                       shrinkWrap: true,
-                      physics:
-                          const NeverScrollableScrollPhysics(), // Disable inner scroll
+                      physics: const NeverScrollableScrollPhysics(), // Disable inner scroll
                       itemBuilder: (context, index) {
                         final item = section.items[index];
                         return ListTile(
@@ -222,8 +221,9 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
                             section.isFolder
                                 ? Icons.folder
                                 : Icons.insert_drive_file,
-                            color:
-                                section.isFolder ? Colors.amber : Colors.blue,
+                            color: section.isFolder
+                                ? Colors.amber
+                                : Colors.blue,
                           ),
                           trailing: (!section.isFolder && widget.isEditable)
                               ? IconButton(
@@ -237,8 +237,8 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
 
                                     final TextEditingController editController =
                                         TextEditingController(
-                                      text: fileContent,
-                                    );
+                                          text: fileContent,
+                                        );
 
                                     if (!context.mounted) return;
                                     await showDialog<String>(
@@ -255,8 +255,7 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
                                               autofocus: true,
                                               maxLines:
                                                   null, // allows multiple lines
-                                              minLines:
-                                                  3, // starts with 3 visible lines
+                                              minLines: 3, // starts with 3 visible lines
                                               textInputAction:
                                                   TextInputAction.newline,
                                               keyboardType:
@@ -272,9 +271,7 @@ class _FileExplorerScreenState extends State<FileExplorerScreen> {
                                           actions: [
                                             TextButton(
                                               onPressed: () {
-                                                Navigator.of(
-                                                  context,
-                                                ).pop(); // Cancel -> close dialog
+                                                Navigator.of(context).pop(); // Cancel -> close dialog
                                               },
                                               child: const Text('Cancel'),
                                             ),

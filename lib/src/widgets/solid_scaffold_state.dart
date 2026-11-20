@@ -53,12 +53,11 @@ class SolidScaffoldState extends State<SolidScaffold> {
     // arrives. If no value is saved (first launch) or the saved index
     // is out of range, _selectedIndex stays at widget.initialIndex.
     if (widget.rememberLastIndex && widget.menu != null) {
-      SolidScaffoldLastIndex.load(menuLength: widget.menu!.length).then((
-        saved,
-      ) {
-        if (!mounted || saved == null || saved == _selectedIndex) return;
-        setState(() => _selectedIndex = saved);
-      });
+      SolidScaffoldLastIndex.load(menuLength: widget.menu!.length)
+          .then((saved) {
+            if (!mounted || saved == null || saved == _selectedIndex) return;
+            setState(() => _selectedIndex = saved);
+          });
     }
     _initSecurityKey();
     if (SolidScaffoldInitHelpers.hasVersionConfig(widget.appBar)) {
@@ -190,8 +189,8 @@ class SolidScaffoldState extends State<SolidScaffold> {
   }
 
   void _onSecurityKeyChanged() => _securityKeyHelper?.updateStatusFromService(
-        widget.statusBar?.securityKeyStatus?.onKeyStatusChanged,
-      );
+    widget.statusBar?.securityKeyStatus?.onKeyStatusChanged,
+  );
 
   Future<void> refreshSecurityKeyStatus() async =>
       await _securityKeyHelper?.refresh(

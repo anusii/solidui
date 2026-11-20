@@ -33,7 +33,7 @@ library;
 
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -152,7 +152,7 @@ class SolidLoginAuthHandler {
     required BuildContext context,
     required List<dynamic> resCheckList,
     required Function(String message, {Duration? duration, bool showAction})
-        showSnackbar,
+    showSnackbar,
   }) async {
     final isUpdate = await isPodUpdateMode(resCheckList);
     final appName = await _currentAppName();
@@ -213,7 +213,7 @@ class SolidLoginAuthHandler {
     required dynamic originalLoginWidget,
     required Widget childWidget,
     required Function(String message, {Duration? duration, bool showAction})
-        showSnackbar,
+    showSnackbar,
     bool staySignedIn = true,
   }) async {
     final resCheckList = await _tryStructureTest(defaultFolders, defaultFiles);
@@ -300,25 +300,25 @@ class SolidLoginAuthHandler {
     required List<String> defaultFolders,
     required Map<dynamic, dynamic> defaultFiles,
     required dynamic originalLoginWidget,
-    required final String clientId,
-    required final List<String> redirectUris,
+    required String clientId,
+    required List<String> redirectUris,
     required Widget childWidget,
     required ValueGetter<bool> isDialogCanceled,
     required VoidCallback updateDialogCanceledState,
     required Function(String message, {Duration? duration, bool showAction})
-        showSnackbar,
-    final List<String> postLogoutRedirectUris = const [],
+    showSnackbar,
+    List<String> postLogoutRedirectUris = const [],
     bool staySignedIn = true,
   }) async {
     // Method to show busy animation requiring BuildContext.
 
     void showBusyAnimation() => showAnimationDialog(
-          context,
-          7,
-          'Logging in...',
-          false,
-          updateDialogCanceledState,
-        );
+      context,
+      7,
+      'Logging in...',
+      false,
+      updateDialogCanceledState,
+    );
 
     if (isDialogCanceled()) return false;
 
@@ -518,8 +518,10 @@ class SolidLoginAuthHandler {
       // independently (e.g. via the server admin UI), so relying solely on
       // the cached flag would let the user enter a broken environment.
 
-      final resCheckList =
-          await _tryStructureTest(defaultFolders, defaultFiles);
+      final resCheckList = await _tryStructureTest(
+        defaultFolders,
+        defaultFiles,
+      );
 
       if (resCheckList == null) {
         final message = await _failureMessage(

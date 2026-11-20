@@ -28,7 +28,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:solidpod/solidpod.dart'
@@ -235,8 +235,9 @@ Future<bool> getKeyFromUserIfRequired(
         } on SecurityKeyVerificationException {
           // Wrong key: show an inline error and keep the prompt open.
 
-          formKey.currentState?.fields[inputKey]
-              ?.invalidate('Incorrect Security Key');
+          formKey.currentState?.fields[inputKey]?.invalidate(
+            'Incorrect Security Key',
+          );
           return;
         }
         debugPrint('Security key saved');

@@ -30,7 +30,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// What the user chose when told they have unsaved changes.
 
@@ -40,11 +40,9 @@ enum UnsavedChangesAction {
   save,
 
   /// Throw the edits away and continue.
-
   discard,
 
   /// Abandon the close/navigation and stay in the editor.
-
   keepEditing,
 }
 

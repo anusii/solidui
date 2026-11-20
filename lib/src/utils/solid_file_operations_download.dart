@@ -30,7 +30,7 @@ library;
 
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:solidpod/solidpod.dart';
@@ -51,9 +51,7 @@ class SolidFileDownloadOperations {
   /// Returns `true` if the user chooses to proceed with the download.
   /// Returns `false` if the user cancels.
 
-  static Future<bool> _showCrossAppDownloadWarning(
-    BuildContext context,
-  ) async {
+  static Future<bool> _showCrossAppDownloadWarning(BuildContext context) async {
     final result = await showDialog<bool>(
       context: context,
       barrierDismissible: false,
@@ -181,10 +179,7 @@ class SolidFileDownloadOperations {
 
         // Read file content from Pod using the requested path type.
 
-        final fileContent = await readPod(
-          targetPath,
-          pathType: pathType,
-        );
+        final fileContent = await readPod(targetPath, pathType: pathType);
 
         if (!context.mounted) return;
 
@@ -213,8 +208,9 @@ class SolidFileDownloadOperations {
 
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
-            content:
-                Text('File downloaded successfully to ${outputFileUri.path}'),
+            content: Text(
+              'File downloaded successfully to ${outputFileUri.path}',
+            ),
             backgroundColor: Colors.green,
             duration: const Duration(seconds: 3),
           ),
@@ -330,14 +326,16 @@ class SolidFileDownloadOperations {
         title: 'Downloading',
         child: ValueListenableBuilder<double>(
           valueListenable: progressNotifier,
-          builder: (_, progress, __) {
+          builder: (_, progress, _) {
             return Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 LinearProgressIndicator(value: progress),
                 const SizedBox(height: 12),
-                Text('Reading files… '
-                    '${(progress * 100).round()}%'),
+                Text(
+                  'Reading files… '
+                  '${(progress * 100).round()}%',
+                ),
               ],
             );
           },
@@ -363,7 +361,7 @@ class SolidFileDownloadOperations {
           final msg = result.entriesFound == 0
               ? 'No downloadable content was found.'
               : '${result.entriesFound} file(s) found but none could '
-                  'be read. ${result.failed.length} error(s).';
+                    'be read. ${result.failed.length} error(s).';
 
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(
@@ -403,13 +401,14 @@ class SolidFileDownloadOperations {
         final successMsg = result.failed.isEmpty
             ? 'Downloaded $summary to ${outputFileUri.path}'
             : 'Downloaded $summary to ${outputFileUri.path} '
-                '(${result.failed.length} could not be read)';
+                  '(${result.failed.length} could not be read)';
 
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(successMsg),
-            backgroundColor:
-                result.failed.isEmpty ? ActionColors.success : Colors.orange,
+            backgroundColor: result.failed.isEmpty
+                ? ActionColors.success
+                : Colors.orange,
             duration: const Duration(seconds: 3),
           ),
         );

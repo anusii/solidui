@@ -30,7 +30,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:solidui/src/constants/solid_config.dart';
 import 'package:solidui/src/utils/solid_alert.dart';
@@ -72,7 +72,8 @@ Future<dynamic> loginWebIdInputDialog({
             TextFormField(
               controller: formControllerWebId,
               decoration: const InputDecoration(
-                hintText: '${SolidConfig.defaultServerUrl}/'
+                hintText:
+                    '${SolidConfig.defaultServerUrl}/'
                     'username/profile/card#me',
               ),
             ),

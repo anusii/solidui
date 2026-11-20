@@ -172,8 +172,9 @@ class SolidBackupService {
                 await readLargeFileAsBytes(remoteFilePath: relativePath),
               )
             : await readPod(relativePath);
-        final encrypted =
-            podFile.large ? true : await isFileEncrypted(relativePath);
+        final encrypted = podFile.large
+            ? true
+            : await isFileEncrypted(relativePath);
         entries.add(
           _BackupEntry(
             path: relativePath,
@@ -218,10 +219,7 @@ class SolidBackupService {
         'iterations': _kdfIterations,
         'salt': base64.encode(salt),
       },
-      'cipher': {
-        'algorithm': 'AES-256-CBC',
-        'iv': iv.base64,
-      },
+      'cipher': {'algorithm': 'AES-256-CBC', 'iv': iv.base64},
       'keyFingerprint': _fingerprint(securityKey, salt),
       'payload': payloadBase64,
     };
@@ -590,8 +588,8 @@ class SolidBackupService {
 
   String? _largeFileName(String subDir) =>
       subDir.startsWith('.') && subDir.endsWith('.chunks')
-          ? subDir.substring(1, subDir.length - '.chunks'.length)
-          : null;
+      ? subDir.substring(1, subDir.length - '.chunks'.length)
+      : null;
 
   // Cryptographically secure random bytes.
 

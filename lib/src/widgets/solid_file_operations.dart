@@ -31,7 +31,7 @@ library;
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:path/path.dart' as path;
@@ -55,7 +55,8 @@ class SolidFileOperations {
     Future<SolidFunctionCallStatus> Function(
       String uploadPath,
       String fileContent,
-    ) uploadFunction,
+    )
+    uploadFunction,
   ) async {
     if (fileState.uploadFile == null) return fileState;
 
@@ -95,8 +96,10 @@ class SolidFileOperations {
       final normalisedCurrentPath = fileState.currentPath != null
           ? PathUtils.normalise(fileState.currentPath!)
           : '';
-      final subPath =
-          PathUtils.relativeTo(normalisedCurrentPath, normalisedBasePath);
+      final subPath = PathUtils.relativeTo(
+        normalisedCurrentPath,
+        normalisedBasePath,
+      );
       final uploadPath = subPath.isEmpty
           ? remoteFileName
           : PathUtils.combine(subPath, remoteFileName);
@@ -144,8 +147,10 @@ class SolidFileOperations {
       final normalisedCurrentPath = fileState.currentPath != null
           ? PathUtils.normalise(fileState.currentPath!)
           : normalisedBasePath;
-      final relativePath =
-          PathUtils.combine(normalisedCurrentPath, fileState.remoteFileName!);
+      final relativePath = PathUtils.combine(
+        normalisedCurrentPath,
+        fileState.remoteFileName!,
+      );
 
       await promptForKeyFunction();
 
@@ -164,7 +169,8 @@ class SolidFileOperations {
 
       final outputFileUri = await FilePicker.saveFile(
         dialogTitle: 'Save file as:',
-        fileName: (fileState.cleanFileName ??
+        fileName:
+            (fileState.cleanFileName ??
                 fileState.remoteFileName?.replaceAll('.enc.ttl', '')) ??
             defaultFileName,
         bytes: utf8.encode(fileContent),
@@ -206,8 +212,10 @@ class SolidFileOperations {
       final normalisedCurrentPath = fileState.currentPath != null
           ? PathUtils.normalise(fileState.currentPath!)
           : normalisedBasePath;
-      final filePath =
-          PathUtils.combine(normalisedCurrentPath, fileState.remoteFileName!);
+      final filePath = PathUtils.combine(
+        normalisedCurrentPath,
+        fileState.remoteFileName!,
+      );
 
       // Delete the file (this also handles the ACL file automatically).
 

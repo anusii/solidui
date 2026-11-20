@@ -28,7 +28,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:file_picker/file_picker.dart';
 
@@ -167,14 +167,12 @@ class _SolidFileUploaderState extends State<SolidFileUploader> {
                     vertical: 8,
                   ),
                   decoration: BoxDecoration(
-                    color: Theme.of(
-                      context,
-                    ).colorScheme.primary.withValues(alpha: 0.15),
+                    color: Theme.of(context).colorScheme.primary
+                        .withValues(alpha: 0.15),
                     borderRadius: BorderRadius.circular(8.0),
                     border: Border.all(
-                      color: Theme.of(
-                        context,
-                      ).colorScheme.primary.withValues(alpha: 0.3),
+                      color: Theme.of(context).colorScheme.primary
+                          .withValues(alpha: 0.3),
                       width: 1,
                     ),
                   ),
@@ -252,9 +250,8 @@ class _SolidFileUploaderState extends State<SolidFileUploader> {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8.0),
                     ),
-                    backgroundColor: Theme.of(
-                      context,
-                    ).colorScheme.primary.withValues(alpha: 0.1),
+                    backgroundColor: Theme.of(context).colorScheme.primary
+                        .withValues(alpha: 0.1),
                   ),
                 ),
               ),
@@ -282,9 +279,8 @@ class _SolidFileUploaderState extends State<SolidFileUploader> {
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(8.0),
                     ),
-                    backgroundColor: Theme.of(
-                      context,
-                    ).colorScheme.primary.withValues(alpha: 0.1),
+                    backgroundColor: Theme.of(context).colorScheme.primary
+                        .withValues(alpha: 0.1),
                   ),
                 ),
               ],

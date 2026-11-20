@@ -28,7 +28,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:solidui/src/models/file_item.dart';
 import 'package:solidui/src/widgets/solid_file_directory_list.dart';
@@ -72,7 +72,7 @@ class FileBrowserContent extends StatelessWidget {
   /// Callback to add or remove a batch of item keys in one operation.
 
   final void Function(List<String> keys, {required bool selected})
-      onBatchSetSelection;
+  onBatchSetSelection;
 
   const FileBrowserContent({
     super.key,
@@ -126,12 +126,10 @@ class FileBrowserContent extends StatelessWidget {
                 ),
 
                 // Add visual separator if both directories and files exist.
-
                 if (directories.isNotEmpty && files.isNotEmpty)
                   Divider(height: 24, color: Theme.of(context).dividerColor),
 
                 // File list with selection support.
-
                 FileList(
                   files: files,
                   currentPath: currentPath,

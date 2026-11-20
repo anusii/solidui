@@ -28,7 +28,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:markdown_tooltip/markdown_tooltip.dart';
 import 'package:solidpod/solidpod.dart'
@@ -219,7 +219,8 @@ class SolidProfileMenuChipState extends State<SolidProfileMenuChip> {
         final displayName = solidProfileNotifier.displayName?.trim();
         final hasName = displayName != null && displayName.isNotEmpty;
         // Bold title, then the tip, as every Markdown tooltip has.
-        final tooltipMessage = '**Profile**\n\n'
+        final tooltipMessage =
+            '**Profile**\n\n'
             '${hasName ? 'Signed in as $displayName. ' : ''}'
             'Tap to manage your profile, the Pod user interface related '
             'settings and activities, '
@@ -251,7 +252,8 @@ class SolidProfileMenuChipState extends State<SolidProfileMenuChip> {
                 const PopupMenuItem<String>(
                   value: 'profile',
                   child: MarkdownTooltip(
-                    message: '**Profile**\n\n'
+                    message:
+                        '**Profile**\n\n'
                         'Manage your profile including your display name, '
                         'avatar, and '
                         'privacy controls.',
@@ -274,7 +276,8 @@ class SolidProfileMenuChipState extends State<SolidProfileMenuChip> {
                   const PopupMenuItem<String>(
                     value: 'settings',
                     child: MarkdownTooltip(
-                      message: '**Settings**\n\n'
+                      message:
+                          '**Settings**\n\n'
                           'Customise which buttons appear in the AppBar, '
                           'where the menu sits on a narrow screen, and the '
                           'size of the app window on the desktop.',
@@ -303,7 +306,8 @@ class SolidProfileMenuChipState extends State<SolidProfileMenuChip> {
                   const PopupMenuItem<String>(
                     value: 'refresh_from_pod',
                     child: MarkdownTooltip(
-                      message: '**Refresh from Pod**\n\n'
+                      message:
+                          '**Refresh from Pod**\n\n'
                           'Reload your data from your Pod, picking up any '
                           'changes made on another device or by another '
                           'app.',
@@ -335,7 +339,8 @@ class SolidProfileMenuChipState extends State<SolidProfileMenuChip> {
                   const PopupMenuItem<String>(
                     value: 'change_password',
                     child: MarkdownTooltip(
-                      message: '**Change Pod Password**\n\n'
+                      message:
+                          '**Change Pod Password**\n\n'
                           'Change the password of your Pod account.\n\n'
                           '**Important:** this password is shared across '
                           '**all** applications that use this Pod. Changing it '
@@ -369,7 +374,8 @@ class SolidProfileMenuChipState extends State<SolidProfileMenuChip> {
                   const PopupMenuItem<String>(
                     value: 'backup',
                     child: MarkdownTooltip(
-                      message: '**Backup Pod**\n\n'
+                      message:
+                          '**Backup Pod**\n\n'
                           'Export all of this app\'s data in your Pod to a '
                           'single encrypted, compressed backup file — or '
                           'restore a backup created here or on another Pod.',
@@ -397,7 +403,8 @@ class SolidProfileMenuChipState extends State<SolidProfileMenuChip> {
                     const PopupMenuItem<String>(
                       value: 'logout',
                       child: MarkdownTooltip(
-                        message: '**Logout**\n\n'
+                        message:
+                            '**Logout**\n\n'
                             'Sign out of your current Pod session on this '
                             'device.',
                         child: Row(
@@ -417,7 +424,8 @@ class SolidProfileMenuChipState extends State<SolidProfileMenuChip> {
                   const PopupMenuItem<String>(
                     value: 'login',
                     child: MarkdownTooltip(
-                      message: '**Login**\n\n'
+                      message:
+                          '**Login**\n\n'
                           'Sign in to your Pod to access your data.',
                       child: Row(
                         children: [

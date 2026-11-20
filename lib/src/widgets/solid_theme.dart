@@ -30,7 +30,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Theme constants for SolidUI applications.
 
@@ -70,7 +70,8 @@ class SolidTheme {
 
     return ThemeData(
       useMaterial3: true,
-      colorScheme: colorScheme ??
+      colorScheme:
+          colorScheme ??
           ColorScheme.fromSeed(
             seedColor: seedColor,
             brightness: Brightness.light,
@@ -112,7 +113,8 @@ class SolidTheme {
 
     return ThemeData(
       useMaterial3: true,
-      colorScheme: colorScheme ??
+      colorScheme:
+          colorScheme ??
           ColorScheme.fromSeed(
             seedColor: seedColor,
             brightness: Brightness.dark,

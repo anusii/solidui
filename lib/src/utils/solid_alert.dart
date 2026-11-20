@@ -28,7 +28,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Approximate average width, in logical pixels, of one character at the
 /// default Material body text size (~14 sp). Used to translate a

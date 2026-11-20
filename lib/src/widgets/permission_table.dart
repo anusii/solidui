@@ -30,7 +30,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:markdown_tooltip/markdown_tooltip.dart';
 import 'package:solidpod/solidpod.dart' show Permission, permMapToList;
@@ -207,8 +207,8 @@ class _PermissionTableState extends State<PermissionTable> {
                     overflow: TextOverflow.ellipsis,
                   ),
                   // Show revoke button for recipientWebId != ownerWebId
-                  trailing: (widget.ownerWebId !=
-                          _permissions[index].recipientWebId)
+                  trailing:
+                      (widget.ownerWebId != _permissions[index].recipientWebId)
                       ? SizedBox(
                           height: ListIconSize.height,
                           width: ListIconSize.twoIconWidth,

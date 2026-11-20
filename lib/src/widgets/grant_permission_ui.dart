@@ -30,7 +30,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:solidpod/solidpod.dart';
 
@@ -95,18 +95,18 @@ class GrantPermissionUi extends StatefulWidget {
     this.titleData,
     this.inviteConfig,
     super.key,
-  })  : assert(
-          // Requires ownerWebId if resource
-          // is an externally owned.
-          isExternalRes == false || ownerWebId != null,
-          'ownerWebId must be provided if isExternalRes == true',
-        ),
-        assert(
-          (showAppBar == true && customAppBar != null) ||
-              (showAppBar == true && child != null) ||
-              showAppBar == false,
-          'Either customAppBar, or child and onNavigateBack function, must be provided if showAppBar is selected',
-        );
+  }) : assert(
+         // Requires ownerWebId if resource
+         // is an externally owned.
+         isExternalRes == false || ownerWebId != null,
+         'ownerWebId must be provided if isExternalRes == true',
+       ),
+       assert(
+         (showAppBar == true && customAppBar != null) ||
+             (showAppBar == true && child != null) ||
+             showAppBar == false,
+         'Either customAppBar, or child and onNavigateBack function, must be provided if showAppBar is selected',
+       );
 
   /// The child widget to return to when back button is pressed and/or when
   /// page is reloaded after a permission is granted or revoked.

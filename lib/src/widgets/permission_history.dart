@@ -30,7 +30,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:markdown_tooltip/markdown_tooltip.dart';
 import 'package:solidpod/solidpod.dart' show LogRecord;
@@ -126,8 +126,9 @@ class _PermissionHistoryState extends State<PermissionHistory> {
     // Derive whether window is narrow
     isNarrow = WindowSize().isNarrowWindow(widget.constraints);
     // Calculate the aspect radio for grid cards
-    cardAspectRatio =
-        ListItemSize().calculateCardAspectRatio(widget.constraints);
+    cardAspectRatio = ListItemSize().calculateCardAspectRatio(
+      widget.constraints,
+    );
 
     return Expanded(
       child: GridView.builder(
@@ -174,14 +175,14 @@ class _PermissionHistoryState extends State<PermissionHistory> {
                   title: Text(
                     _permHistory[index].permissionType == 'grant'
                         ? '${_permHistory[index].dateTime}: '
-                            '${_permHistory[index].recipientName} '
-                            '${_permHistory[index].permissionTypeLabel} '
-                            '${_permHistory[index].permissionList} '
-                            'access'
+                              '${_permHistory[index].recipientName} '
+                              '${_permHistory[index].permissionTypeLabel} '
+                              '${_permHistory[index].permissionList} '
+                              'access'
                         : '${_permHistory[index].dateTime}: '
-                            '${_permHistory[index].permissionList} '
-                            'access ${_permHistory[index].permissionTypeLabel} to '
-                            '${_permHistory[index].recipientName}',
+                              '${_permHistory[index].permissionList} '
+                              'access ${_permHistory[index].permissionTypeLabel} to '
+                              '${_permHistory[index].recipientName}',
                     maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                   ),

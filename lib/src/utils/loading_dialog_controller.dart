@@ -30,7 +30,7 @@ library;
 
 import 'dart:async' show unawaited;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A controller that owns the lifetime of a modal "loading" dialog and
 /// guarantees it will be torn down once [close] is called.
@@ -110,7 +110,8 @@ class LoadingDialogController {
           controller._dialogContext = dialogContext;
           return AlertDialog(
             title: title != null ? Text(title) : null,
-            content: child ??
+            content:
+                child ??
                 Row(
                   mainAxisSize: MainAxisSize.min,
                   children: [

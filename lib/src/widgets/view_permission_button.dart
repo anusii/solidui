@@ -28,7 +28,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// A button that navigates to the permissions page.
 ///
@@ -53,8 +53,8 @@ class ViewPermissionButton extends StatelessWidget {
       icon: const Icon(Icons.visibility),
       style: buttonColor != null
           ? Theme.of(context).elevatedButtonTheme.style?.copyWith(
-                backgroundColor: WidgetStateProperty.all<Color>(buttonColor!),
-              )
+              backgroundColor: WidgetStateProperty.all<Color>(buttonColor!),
+            )
           : Theme.of(context).elevatedButtonTheme.style,
       onPressed: onPressed,
       label: const Text('View Permissions'),

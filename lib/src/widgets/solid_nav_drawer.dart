@@ -30,7 +30,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:markdown_tooltip/markdown_tooltip.dart';
 import 'package:package_info_plus/package_info_plus.dart';
@@ -169,7 +169,8 @@ class _SolidNavDrawerState extends State<SolidNavDrawer> {
     final cs = theme.colorScheme;
 
     return Drawer(
-      shape: widget.drawerShape ??
+      shape:
+          widget.drawerShape ??
           const RoundedRectangleBorder(
             borderRadius: BorderRadius.only(
               topRight: Radius.circular(16),
@@ -301,11 +302,11 @@ class _SolidNavDrawerState extends State<SolidNavDrawer> {
       color: isKeySaved ? cs.tertiary : cs.error,
       tooltip: isKeySaved
           ? '**Security Key Cached**\n\n'
-              'Your encryption key is saved locally. '
-              'Tap to view, change, or forget the key.'
+                'Your encryption key is saved locally. '
+                'Tap to view, change, or forget the key.'
           : '**No Security Key**\n\n'
-              'No encryption key is cached. '
-              'Tap to set up a key for encrypting data on your Solid Pod.',
+                'No encryption key is cached. '
+                'Tap to set up a key for encrypting data on your Solid Pod.',
       onTap: () {
         Navigator.of(context).pop();
         if (status.onTap != null) {
@@ -328,11 +329,11 @@ class _SolidNavDrawerState extends State<SolidNavDrawer> {
       color: _isLoggedIn ? cs.tertiary : cs.error,
       tooltip: _isLoggedIn
           ? '**Logged In**\n\n'
-              'You are authenticated with your Solid Pod. '
-              'Tap to manage your session.'
+                'You are authenticated with your Solid Pod. '
+                'Tap to manage your session.'
           : '**Not Logged In**\n\n'
-              'You are not connected to a Solid Pod. '
-              'Tap to log in and access your data.',
+                'You are not connected to a Solid Pod. '
+                'Tap to log in and access your data.',
       onTap: () {
         Navigator.of(context).pop();
         widget.onUserNameTap!(context);
@@ -411,9 +412,8 @@ class _SolidNavDrawerState extends State<SolidNavDrawer> {
         onKeyStatusChanged: (bool hasKey) {
           config.onKeyStatusChanged?.call(hasKey);
           try {
-            SecurityKeyStatusChangedNotification(
-              isKeySaved: hasKey,
-            ).dispatch(dialogContext);
+            SecurityKeyStatusChangedNotification(isKeySaved: hasKey)
+                .dispatch(dialogContext);
           } catch (e) {
             debugPrint('Could not refresh security key status: $e');
           }

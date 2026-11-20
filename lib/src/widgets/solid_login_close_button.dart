@@ -28,7 +28,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:markdown_tooltip/markdown_tooltip.dart';
 
@@ -48,7 +48,7 @@ class SolidLoginCloseButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => MarkdownTooltip(
-        message: '''
+    message: '''
 
         **Close**
 
@@ -57,9 +57,6 @@ class SolidLoginCloseButton extends StatelessWidget {
         from within the app.
 
         ''',
-        child: IconButton(
-          icon: const Icon(Icons.close),
-          onPressed: onPressed,
-        ),
-      );
+    child: IconButton(icon: const Icon(Icons.close), onPressed: onPressed),
+  );
 }

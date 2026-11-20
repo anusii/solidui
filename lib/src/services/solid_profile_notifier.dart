@@ -44,7 +44,6 @@ enum SolidProfilePrivacy {
   private,
 
   /// Plaintext, publicly readable.
-
   public,
 }
 

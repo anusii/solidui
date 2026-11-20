@@ -8,7 +8,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:markdown_tooltip/markdown_tooltip.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -217,10 +217,7 @@ class _SolidServerFieldState extends State<SolidServerField> {
                     dense: true,
                     title: Text(
                       filtered[i],
-                      style: TextStyle(
-                        fontSize: 13,
-                        color: theme.textColor,
-                      ),
+                      style: TextStyle(fontSize: 13, color: theme.textColor),
                     ),
                     onTap: () => _selectServer(filtered[i]),
                   ),

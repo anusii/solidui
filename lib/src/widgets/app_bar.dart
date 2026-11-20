@@ -30,7 +30,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:solidui/src/widgets/solid_login_helper.dart'
     show pushReplacement;
@@ -49,7 +49,8 @@ PreferredSizeWidget defaultAppBar(
     leading: IconButton(
       icon: Icon(
         Icons.arrow_back,
-        color: ThemeData.estimateBrightnessForColor(backgroundColor) ==
+        color:
+            ThemeData.estimateBrightnessForColor(backgroundColor) ==
                 Brightness.dark
             ? Colors.white
             : Colors.black87,

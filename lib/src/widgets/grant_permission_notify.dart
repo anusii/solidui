@@ -30,7 +30,7 @@ library;
 
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:solidpod/solidpod.dart'
     show RecipientNotReadyException, RecipientType, sendNotification;
@@ -100,9 +100,7 @@ Future<void> notifyShareRecipients({
         '[GrantPermissionForm] '
         'Failed to send notification to $recipientWebId: $e',
       );
-      otherFailures.add(
-        (recipient: recipientWebId as String, error: '$e'),
-      );
+      otherFailures.add((recipient: recipientWebId as String, error: '$e'));
     }
   }
 
@@ -117,8 +115,9 @@ Future<void> notifyShareRecipients({
     );
   }
   if (otherFailures.isNotEmpty) {
-    final summary =
-        otherFailures.map((f) => '${f.recipient} (${f.error})').join('; ');
+    final summary = otherFailures
+        .map((f) => '${f.recipient} (${f.error})')
+        .join('; ');
     showSnack(
       'Permission granted, but notification delivery failed: $summary',
       ActionColors.warning,

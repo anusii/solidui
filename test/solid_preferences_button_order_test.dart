@@ -28,7 +28,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:markdown_tooltip/markdown_tooltip.dart';
@@ -57,9 +57,9 @@ Future<void> _pump(WidgetTester tester) async {
               icon: Icons.notifications_active_outlined,
             ),
           ],
-          onReorder: (_, __) {},
-          onVisibilityChanged: (_, __) {},
-          onOverflowChanged: (_, __) {},
+          onReorder: (_, _) {},
+          onVisibilityChanged: (_, _) {},
+          onOverflowChanged: (_, _) {},
         ),
       ),
     ),

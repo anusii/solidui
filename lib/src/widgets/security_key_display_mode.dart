@@ -36,6 +36,5 @@ enum SecurityKeyDisplayMode {
   fullscreen,
 
   /// Display as an embedded dialog component.
-
-  dialog
+  dialog,
 }

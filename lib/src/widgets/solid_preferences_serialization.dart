@@ -30,7 +30,7 @@ library;
 
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:solidui/src/widgets/solid_preferences_models.dart';
 
@@ -58,8 +58,9 @@ class SolidPreferencesSerialization {
     List<SolidAppBarActionItem> defaultActions,
   ) {
     final id = json['id'] as String;
-    final defaultAction =
-        defaultActions.where((action) => action.id == id).firstOrNull;
+    final defaultAction = defaultActions
+        .where((action) => action.id == id)
+        .firstOrNull;
 
     if (defaultAction == null) {
       return null;

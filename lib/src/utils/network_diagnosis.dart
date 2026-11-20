@@ -42,19 +42,15 @@ enum NetworkStatus {
   offline,
 
   /// The internet is reachable but the server name does not resolve.
-
   unknownHost,
 
   /// The name resolved but nothing accepted a connection.
-
   unreachable,
 
   /// The server accepted a connection, so the network is not the problem.
-
   reachable,
 
   /// Could not be determined (e.g. running in a browser).
-
   unknown,
 }
 

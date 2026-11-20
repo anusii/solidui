@@ -28,7 +28,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:markdown_tooltip/markdown_tooltip.dart';
 
@@ -199,10 +199,7 @@ class SolidScaffoldLayoutBuilder {
 
     return Column(
       mainAxisSize: MainAxisSize.min,
-      children: [
-        statusBarWidget,
-        menuBar,
-      ],
+      children: [statusBarWidget, menuBar],
     );
   }
 

@@ -28,7 +28,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Reload an app's data from its Pod, then say in an OK dialog whether
 /// anything had changed.
@@ -74,9 +74,9 @@ Future<void> handleSolidPodRefresh({
     title: changed ? 'Data updated' : 'Already up to date',
     message: changed
         ? 'Your data has been updated from changes made in your Pod '
-            'outside this app.'
+              'outside this app.'
         : 'Your data is already up to date with your Pod. No changes were '
-            'found.',
+              'found.',
     icon: changed ? Icons.cloud_download_outlined : Icons.check_circle_outline,
     iconColor: changed ? Colors.green : Colors.blue,
   );

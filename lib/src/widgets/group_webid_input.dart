@@ -30,7 +30,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:markdown_tooltip/markdown_tooltip.dart';
 import 'package:solidpod/solidpod.dart'
@@ -253,7 +253,8 @@ class _GroupWebIdTextInputState extends State<GroupWebIdTextInput> {
                               '${memberCount == 1 ? 'member' : 'members'}',
                             ),
                             trailing: MarkdownTooltip(
-                              message: '**Remove group**\n\n'
+                              message:
+                                  '**Remove group**\n\n'
                                   'Remove this group from the saved list.',
                               child: IconButton(
                                 icon: const Icon(Icons.delete_outline),

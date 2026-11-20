@@ -28,7 +28,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:markdown_tooltip/markdown_tooltip.dart';
 
@@ -56,16 +56,16 @@ class SolidSettingsLoginSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            'The app works without a Solid Pod. You can log in to your Pod '
-            'at any time from within the app.',
-          ),
-          const SizedBox(height: 16),
-          MarkdownTooltip(
-            message: '''
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      const Text(
+        'The app works without a Solid Pod. You can log in to your Pod '
+        'at any time from within the app.',
+      ),
+      const SizedBox(height: 16),
+      MarkdownTooltip(
+        message: '''
 
             **Show the login page**
 
@@ -76,13 +76,13 @@ class SolidSettingsLoginSection extends StatelessWidget {
             stay signed in.
 
             ''',
-            child: SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: const Text('Show the login page on start-up'),
-              value: showLoginPage,
-              onChanged: onChanged,
-            ),
-          ),
-        ],
-      );
+        child: SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: const Text('Show the login page on start-up'),
+          value: showLoginPage,
+          onChanged: onChanged,
+        ),
+      ),
+    ],
+  );
 }

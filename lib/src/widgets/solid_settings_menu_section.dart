@@ -28,7 +28,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Choose whether navigation items appear in the bottom bar or the hamburger
 /// drawer on narrow screens.
@@ -53,25 +53,25 @@ class SolidSettingsMenuSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
-        mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          const Text(
-            'On narrow screens, choose where the main navigation items '
-            'appear.',
-          ),
-          const SizedBox(height: 16),
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: const Text('Show menu in bottom bar'),
-            subtitle: const Text(
-              'When on, page buttons sit along the bottom edge. '
-              'When off, page buttons sit in the menu drawer. '
-              'The login and security key remain in the menu drawer.',
-            ),
-            value: menuInBottomBar,
-            onChanged: onChanged,
-          ),
-        ],
-      );
+    mainAxisSize: MainAxisSize.min,
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      const Text(
+        'On narrow screens, choose where the main navigation items '
+        'appear.',
+      ),
+      const SizedBox(height: 16),
+      SwitchListTile(
+        contentPadding: EdgeInsets.zero,
+        title: const Text('Show menu in bottom bar'),
+        subtitle: const Text(
+          'When on, page buttons sit along the bottom edge. '
+          'When off, page buttons sit in the menu drawer. '
+          'The login and security key remain in the menu drawer.',
+        ),
+        value: menuInBottomBar,
+        onChanged: onChanged,
+      ),
+    ],
+  );
 }

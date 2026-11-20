@@ -28,7 +28,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Configuration for the Invite Others feature.
 
@@ -170,7 +170,8 @@ Signing into {appName} will set up your data vault so that you can {appDescripti
     String? resolvedAppDescription,
   }) {
     final template = messageTemplate ?? defaultMessageTemplate;
-    final description = resolvedAppDescription ??
+    final description =
+        resolvedAppDescription ??
         appDescription ??
         'see and share data with you using your own data vault';
     return template

@@ -30,7 +30,7 @@ library;
 
 import 'dart:async';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:solidui/src/models/snackbar_config.dart';
 import 'package:solidui/src/widgets/solid_login_helper.dart';
@@ -49,7 +49,8 @@ class SolidLoginSnackbarHelper {
     Duration? duration,
     bool showAction = true,
   }) {
-    final backgroundColor = snackbarConfig.backgroundColor ??
+    final backgroundColor =
+        snackbarConfig.backgroundColor ??
         (isDarkMode
             ? currentTheme.backgroundColor.withValues(alpha: 0.9)
             : currentTheme.backgroundColor.withValues(alpha: 0.7));

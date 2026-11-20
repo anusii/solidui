@@ -28,7 +28,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:gap/gap.dart';
 import 'package:markdown_tooltip/markdown_tooltip.dart';
@@ -104,7 +104,8 @@ class SolidScaffoldAppBarBuilder {
     );
 
     final layoutWidth = constraints.maxWidth;
-    final isNarrowScreen = hideNavRail ||
+    final isNarrowScreen =
+        hideNavRail ||
         SolidScaffoldHelpers.isNarrowScreen(
           constraints,
           narrowThreshold: narrowScreenThreshold,
@@ -117,10 +118,7 @@ class SolidScaffoldAppBarBuilder {
         layoutWidth >= config.veryNarrowScreenThreshold &&
         shouldShowVersion) {
       actions.add(
-        SolidScaffoldHelpers.buildVersionWidget(
-          config,
-          versionToDisplay,
-        ),
+        SolidScaffoldHelpers.buildVersionWidget(config, versionToDisplay),
       );
       actions.add(const Gap(8));
     }
@@ -189,18 +187,18 @@ class SolidScaffoldAppBarBuilder {
           fontSize: 18,
           color: config.backgroundColor != null
               ? ThemeData.estimateBrightnessForColor(config.backgroundColor!) ==
-                      Brightness.dark
-                  ? Colors.white
-                  : Colors.black87
+                        Brightness.dark
+                    ? Colors.white
+                    : Colors.black87
               : null,
         ),
       ),
       backgroundColor: config.backgroundColor,
       foregroundColor: config.backgroundColor != null
           ? ThemeData.estimateBrightnessForColor(config.backgroundColor!) ==
-                  Brightness.dark
-              ? Colors.white
-              : Colors.black87
+                    Brightness.dark
+                ? Colors.white
+                : Colors.black87
           : null,
       elevation: 0,
       scrolledUnderElevation: 0.5,
@@ -210,7 +208,6 @@ class SolidScaffoldAppBarBuilder {
       // The drawer button only. actionsIconTheme is pinned to the ordinary
       // foreground so the tint says "logged in" rather than colouring every
       // icon in the bar, which would say nothing at all.
-
       iconTheme: isLoggedIn
           ? IconThemeData(color: Theme.of(context).colorScheme.primary)
           : null,
@@ -235,16 +232,16 @@ class SolidScaffoldAppBarBuilder {
   /// the wavy lines mean. The Builder finds the Scaffold the AppBar sits in.
 
   static Widget _drawerButton(bool isLoggedIn) => Builder(
-        builder: (context) => MarkdownTooltip(
-          message: isLoggedIn
-              ? '**Menu**\n\nOpen the menu of pages. '
-                  'The wavy lines show you are logged in to your Pod.'
-              : '**Menu**\n\nOpen the menu of pages. '
-                  'The lines turn wavy once you log in to your Pod.',
-          child: IconButton(
-            icon: Icon(isLoggedIn ? Icons.water : Icons.menu),
-            onPressed: () => Scaffold.of(context).openDrawer(),
-          ),
-        ),
-      );
+    builder: (context) => MarkdownTooltip(
+      message: isLoggedIn
+          ? '**Menu**\n\nOpen the menu of pages. '
+                'The wavy lines show you are logged in to your Pod.'
+          : '**Menu**\n\nOpen the menu of pages. '
+                'The lines turn wavy once you log in to your Pod.',
+      child: IconButton(
+        icon: Icon(isLoggedIn ? Icons.water : Icons.menu),
+        onPressed: () => Scaffold.of(context).openDrawer(),
+      ),
+    ),
+  );
 }

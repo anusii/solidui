@@ -28,7 +28,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:markdown_tooltip/markdown_tooltip.dart';
 import 'package:solidpod/solidpod.dart';
@@ -226,19 +226,18 @@ class ViewPermission extends StatelessWidget {
                 child: showCurrentPermOnly
                     ? searchBar(
                         onChanged: onSearchCurrPermissions,
-                        label:
-                            'Search access level, recipient type, recipient name or WebId',
+                        label: 'Search access level, recipient type, recipient name or WebId',
                       )
                     : searchBar(
                         onChanged: onSearchHistPermissions,
-                        label:
-                            'Search access level, permission type, recipient or granter name',
+                        label: 'Search access level, permission type, recipient or granter name',
                       ),
               ),
               SizedBox(
                 width: 170.0,
                 child: MarkdownTooltip(
-                  message: '**Current or history**\n\n'
+                  message:
+                      '**Current or history**\n\n'
                       'Switch between the people with access now and the '
                       'log of permission changes.',
                   child: Row(
@@ -259,10 +258,9 @@ class ViewPermission extends StatelessWidget {
                       Switch(
                         value: showCurrentPermOnly,
                         activeThumbColor:
-                            Theme.of(context).switchTheme.thumbColor?.resolve(
-                                  {WidgetState.selected},
-                                ) ??
-                                ActionColors.success,
+                            Theme.of(context).switchTheme.thumbColor
+                                ?.resolve({WidgetState.selected}) ??
+                            ActionColors.success,
                         onChanged: onShowCurrentPermOnlyChanged,
                       ),
                     ],

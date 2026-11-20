@@ -229,8 +229,9 @@ class SolidLoginBrowserFocus {
       ]);
       if (result.exitCode != 0) return null;
 
-      final entries =
-          '${result.stdout}'.replaceAll(_nestedVersions, '').split('},');
+      final entries = '${result.stdout}'
+          .replaceAll(_nestedVersions, '')
+          .split('},');
 
       String? browser;
       var newest = -1;

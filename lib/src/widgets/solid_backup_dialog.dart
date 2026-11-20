@@ -31,7 +31,7 @@ library;
 import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show SystemNavigator;
 
 import 'package:file_picker/file_picker.dart';
@@ -65,9 +65,9 @@ class SolidBackupDialog extends StatefulWidget {
   /// Show the backup dialog.
 
   static Future<void> show(BuildContext context) => showDialog<void>(
-        context: context,
-        builder: (_) => const SolidBackupDialog(),
-      );
+    context: context,
+    builder: (_) => const SolidBackupDialog(),
+  );
 
   @override
   State<SolidBackupDialog> createState() => _SolidBackupDialogState();
@@ -115,12 +115,11 @@ class _SolidBackupDialogState extends State<SolidBackupDialog> {
 
     final keys = await _promptForKeys(
       title: 'Export Backup',
-      message: 'Please verify your current security key. The backup will be '
+      message:
+          'Please verify your current security key. The backup will be '
           'encrypted with this key, and you will need it again when '
           'restoring.',
-      fields: const [
-        (key: 'securityKey', label: 'Security Key'),
-      ],
+      fields: const [(key: 'securityKey', label: 'Security Key')],
     );
     if (keys == null) return;
 
@@ -240,7 +239,8 @@ class _SolidBackupDialogState extends State<SolidBackupDialog> {
       if (!mounted) return;
       final keys = await _promptForKeys(
         title: 'Import Backup',
-        message: 'This backup holds ${header.fileCount} '
+        message:
+            'This backup holds ${header.fileCount} '
             'file${header.fileCount == 1 ? '' : 's'}. Enter the original '
             'security key it was created with, and the current security key '
             'for this Pod. Restoring overwrites the contents of this app\'s '
@@ -261,9 +261,11 @@ class _SolidBackupDialogState extends State<SolidBackupDialog> {
         currentKey: keys['currentKey']!,
       );
 
-      final skippedNote =
-          result.skipped.isEmpty ? '' : ' (${result.skipped.length} skipped)';
-      final summary = 'Restored ${result.restoredCount} '
+      final skippedNote = result.skipped.isEmpty
+          ? ''
+          : ' (${result.skipped.length} skipped)';
+      final summary =
+          'Restored ${result.restoredCount} '
           'file${result.restoredCount == 1 ? '' : 's'}$skippedNote.';
       _setImportMessage(summary, error: result.skipped.isNotEmpty);
 
@@ -314,7 +316,7 @@ class _SolidBackupDialogState extends State<SolidBackupDialog> {
             'Restoring a backup replaces the contents of this app\'s data '
             'folder on your Pod.\n\n'
             '${kIsWeb ? 'You will need to reload the page yourself' : 'The '
-                'app will close and you will need to open it again yourself'} '
+                      'app will close and you will need to open it again yourself'} '
             'once the restore is done.\n\n'
             'Do you want to continue?',
           ),
@@ -343,46 +345,46 @@ class _SolidBackupDialogState extends State<SolidBackupDialog> {
   // open it again by hand once it has closed.
 
   Future<void> _showRestartRequiredDialog(String summary) => showDialog<void>(
-        context: context,
-        barrierDismissible: false,
-        builder: (dialogContext) => PopScope(
-          canPop: false,
-          child: AlertDialog(
-            title: const Row(
-              children: [
-                Icon(kIsWeb ? Icons.refresh : Icons.exit_to_app),
-                SizedBox(width: 12),
-                Expanded(
-                  child: Text(kIsWeb ? 'Reload Required' : 'Close and Reopen'),
-                ),
-              ],
+    context: context,
+    barrierDismissible: false,
+    builder: (dialogContext) => PopScope(
+      canPop: false,
+      child: AlertDialog(
+        title: const Row(
+          children: [
+            Icon(kIsWeb ? Icons.refresh : Icons.exit_to_app),
+            SizedBox(width: 12),
+            Expanded(
+              child: Text(kIsWeb ? 'Reload Required' : 'Close and Reopen'),
             ),
-            content: SizedBox(
-              width: 420,
-              child: Text(
-                '$summary\n\n'
-                '${kIsWeb ? 'Please reload this page now to see the restored '
-                    'data.' : 'The app will close now. Please open it again '
-                    'manually to load the restored data.'}',
-              ),
-            ),
-            actions: [
-              FilledButton.icon(
-                icon: const Icon(kIsWeb ? Icons.refresh : Icons.exit_to_app),
-                label: const Text(kIsWeb ? 'OK' : 'Close App'),
-                onPressed: () {
-                  // Close the dialogs first. If the platform declines to cse
-                  // the app, the user is at least left with it usable and the
-                  // banner still explaining that a restart is needed.
-
-                  Navigator.of(dialogContext).pop();
-                  _closeApp();
-                },
-              ),
-            ],
+          ],
+        ),
+        content: SizedBox(
+          width: 420,
+          child: Text(
+            '$summary\n\n'
+            '${kIsWeb ? 'Please reload this page now to see the restored '
+                      'data.' : 'The app will close now. Please open it again '
+                      'manually to load the restored data.'}',
           ),
         ),
-      );
+        actions: [
+          FilledButton.icon(
+            icon: const Icon(kIsWeb ? Icons.refresh : Icons.exit_to_app),
+            label: const Text(kIsWeb ? 'OK' : 'Close App'),
+            onPressed: () {
+              // Close the dialogs first. If the platform declines to cse
+              // the app, the user is at least left with it usable and the
+              // banner still explaining that a restart is needed.
+
+              Navigator.of(dialogContext).pop();
+              _closeApp();
+            },
+          ),
+        ],
+      ),
+    ),
+  );
 
   // Close the app as firmly as the platform allows.
   //
@@ -439,7 +441,6 @@ class _SolidBackupDialogState extends State<SolidBackupDialog> {
           // Cap the key fields at a readable width. Without this the dialog
           // grows with the window and the fields end up far wider than any
           // security key needs.
-
           content: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 500),
             child: SingleChildScrollView(
@@ -459,12 +460,10 @@ class _SolidBackupDialogState extends State<SolidBackupDialog> {
                             : null,
 
                         // The dialog opens ready to type into the first field.
-
                         autofocus: index == 0,
 
                         // ENTER on the last field is Continue; on an earlier
                         // field it moves to the next field.
-
                         onSubmitted: index == fields.length - 1
                             ? submit
                             : () => FocusScope.of(dialogContext).nextFocus(),
@@ -481,10 +480,7 @@ class _SolidBackupDialogState extends State<SolidBackupDialog> {
               onPressed: () => Navigator.of(dialogContext).pop(),
               child: const Text('Cancel'),
             ),
-            FilledButton(
-              onPressed: submit,
-              child: const Text('Continue'),
-            ),
+            FilledButton(onPressed: submit, child: const Text('Continue')),
           ],
         );
       },
@@ -520,7 +516,6 @@ class _SolidBackupDialogState extends State<SolidBackupDialog> {
               const Gap(20),
 
               // Export.
-
               _sectionTitle(context, 'Export'),
               const Gap(8),
               if (_exportMessage != null) ...[
@@ -532,7 +527,8 @@ class _SolidBackupDialogState extends State<SolidBackupDialog> {
                 const Gap(12),
               ],
               MarkdownTooltip(
-                message: '**Export Backup**\n\n'
+                message:
+                    '**Export Backup**\n\n'
                     'Save all files in this app\'s data folder to a single, '
                     'compressed and encrypted backup file on this device.',
                 child: FilledButton.icon(
@@ -544,7 +540,6 @@ class _SolidBackupDialogState extends State<SolidBackupDialog> {
               const Gap(24),
 
               // Import.
-
               _sectionTitle(context, 'Import'),
               const Gap(8),
               if (_importMessage != null) ...[
@@ -556,7 +551,8 @@ class _SolidBackupDialogState extends State<SolidBackupDialog> {
                 const Gap(12),
               ],
               MarkdownTooltip(
-                message: '**Import Backup**\n\n'
+                message:
+                    '**Import Backup**\n\n'
                     'Restore a backup created by this application. The backup '
                     'is decrypted with its original security key and '
                     're-encrypted with this Pod\'s current security key, '
@@ -587,10 +583,8 @@ class _SolidBackupDialogState extends State<SolidBackupDialog> {
     );
   }
 
-  Widget _sectionTitle(BuildContext context, String text) => Text(
-        text,
-        style: Theme.of(context).textTheme.titleMedium,
-      );
+  Widget _sectionTitle(BuildContext context, String text) =>
+      Text(text, style: Theme.of(context).textTheme.titleMedium);
 }
 
 // A compact status banner mirroring the TodoPod import screen's message style.
@@ -608,8 +602,9 @@ class _MessageBanner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final background =
-        isError ? colorScheme.errorContainer : colorScheme.secondaryContainer;
+    final background = isError
+        ? colorScheme.errorContainer
+        : colorScheme.secondaryContainer;
     final foreground = isError
         ? colorScheme.onErrorContainer
         : colorScheme.onSecondaryContainer;
@@ -631,10 +626,7 @@ class _MessageBanner extends StatelessWidget {
           ),
           const Gap(8),
           Expanded(
-            child: Text(
-              message,
-              style: TextStyle(color: foreground),
-            ),
+            child: Text(message, style: TextStyle(color: foreground)),
           ),
         ],
       ),

@@ -28,7 +28,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:solidpod/solidpod.dart'
     show getWebId, isUserLoggedIn, silentLogout;
@@ -273,7 +273,8 @@ class SolidAuthHandler {
         appTitle: _cachedTitle ?? _config?.appTitle ?? 'Solid App',
         appDirectory:
             _cachedAppDirectory ?? _config?.appDirectory ?? 'solid_app',
-        defaultServerUrl: _cachedWebId ??
+        defaultServerUrl:
+            _cachedWebId ??
             _config?.defaultServerUrl ??
             SolidConfig.defaultServerUrl,
         appImage: _cachedImage ?? _config?.appImage,
@@ -369,9 +370,8 @@ class SolidAuthHandler {
       await handleLogin(context);
     } catch (e) {
       if (context.mounted) {
-        ScaffoldMessenger.of(
-          context,
-        ).showSnackBar(SnackBar(content: Text('Authentication error: $e')));
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('Authentication error: $e')));
       }
     }
   }

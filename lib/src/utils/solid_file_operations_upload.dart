@@ -30,7 +30,7 @@ library;
 
 import 'dart:convert';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:file_picker/file_picker.dart';
 import 'package:path/path.dart' as path;
@@ -98,8 +98,10 @@ class SolidFileUploadOperations {
       // platform does not honour the [allowedExtensions] filter.
 
       if (hasRestriction) {
-        final ext =
-            path.extension(file.path!).toLowerCase().replaceFirst('.', '');
+        final ext = path
+            .extension(file.path!)
+            .toLowerCase()
+            .replaceFirst('.', '');
         if (!sanitisedExtensions.contains(ext)) {
           if (context.mounted) {
             final allowed = sanitisedExtensions.join(', ');

@@ -30,7 +30,7 @@ library;
 
 import 'dart:typed_data';
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:file_picker/file_picker.dart';
 
@@ -87,7 +87,8 @@ class _SolidProfileEditorState extends State<SolidProfileEditor> {
   bool get _hasChanges {
     final nameChanged =
         _nameController.text.trim() != (solidProfileNotifier.displayName ?? '');
-    final avatarChanged = _avatarRemoved ||
+    final avatarChanged =
+        _avatarRemoved ||
         !identical(_pendingAvatar, solidProfileNotifier.avatarBytes);
     final privacyChanged = _pendingPrivacy != solidProfileNotifier.privacy;
     return nameChanged || avatarChanged || privacyChanged;
@@ -107,9 +108,7 @@ class _SolidProfileEditorState extends State<SolidProfileEditor> {
     if (bytes.length > maxProfilePictureBytes) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('Image must be smaller than 2 MB'),
-          ),
+          const SnackBar(content: Text('Image must be smaller than 2 MB')),
         );
       }
       return;
@@ -165,9 +164,9 @@ class _SolidProfileEditorState extends State<SolidProfileEditor> {
     } catch (e) {
       debugPrint('Profile save error: $e');
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Failed to save profile: $e')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text('Failed to save profile: $e')));
       }
     } finally {
       if (mounted) setState(() => _isSaving = false);
@@ -201,8 +200,9 @@ class _SolidProfileEditorState extends State<SolidProfileEditor> {
               const SizedBox(width: 8),
               Text(
                 'Profile visibility',
-                style: theme.textTheme.bodyMedium
-                    ?.copyWith(fontWeight: FontWeight.w600),
+                style: theme.textTheme.bodyMedium?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
               ),
             ],
           ),
@@ -255,13 +255,13 @@ class _SolidProfileEditorState extends State<SolidProfileEditor> {
             children: [
               Text(
                 'Edit Profile',
-                style: theme.textTheme.titleLarge
-                    ?.copyWith(fontWeight: FontWeight.w600),
+                style: theme.textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.w600,
+                ),
               ),
               const SizedBox(height: 24),
 
               // Avatar preview with action buttons.
-
               Stack(
                 alignment: Alignment.center,
                 children: [
@@ -311,7 +311,6 @@ class _SolidProfileEditorState extends State<SolidProfileEditor> {
               const SizedBox(height: 20),
 
               // Display name input.
-
               TextField(
                 controller: _nameController,
                 decoration: InputDecoration(
@@ -336,7 +335,6 @@ class _SolidProfileEditorState extends State<SolidProfileEditor> {
               //
               // 20261009 gjw Logged out, the profile is kept on this device and
               // there is no Pod for the choice to apply to.
-
               if (solidLoginStatusNotifier.isLoggedIn)
                 _buildPrivacySelector(theme)
               else
@@ -351,13 +349,13 @@ class _SolidProfileEditorState extends State<SolidProfileEditor> {
               const SizedBox(height: 24),
 
               // Action buttons.
-
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
                   TextButton(
-                    onPressed:
-                        _isSaving ? null : () => Navigator.of(context).pop(),
+                    onPressed: _isSaving
+                        ? null
+                        : () => Navigator.of(context).pop(),
                     child: const Text('Cancel'),
                   ),
                   const SizedBox(width: 8),

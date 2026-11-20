@@ -30,7 +30,7 @@
 
 library;
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:solidui/solidui.dart' show SolidLogin;
 import 'package:solidui/src/screens/initial_setup_screen_body.dart';

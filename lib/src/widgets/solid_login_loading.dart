@@ -52,5 +52,4 @@ bool solidLoginIsLoading({
   required bool assetsResolved,
   required bool checkingAutoLogin,
   required bool skipping,
-}) =>
-    !skipDecided || !assetsResolved || checkingAutoLogin || skipping;
+}) => !skipDecided || !assetsResolved || checkingAutoLogin || skipping;
