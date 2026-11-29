@@ -16,6 +16,7 @@ The package is available from
 
 ## 2.0 Material UI
 
++ File upload row is icons only, each explained by its tooltip [2.0.1 20261130 gjw]
 + Migrate to material_ui so apps must migrate with it [2.0.0 20261121 gjw]
 
 ## 1.5 Login and Register

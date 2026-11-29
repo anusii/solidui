@@ -279,8 +279,7 @@ class SolidFileUploadArea extends StatelessWidget {
 
 **Visualise JSON from Pod**
 
-Tap here to select and visualise a JSON file from 
-your Solid Pod.
+Choose a JSON file in your Solid Pod and visualise its contents.
 
 ''',
         ),
@@ -301,8 +300,7 @@ your Solid Pod.
 
 **Visualise Local JSON**
 
-Tap here to select and visualise a JSON file from 
-your local device.
+Choose a JSON file on this device and visualise its contents.
 
 ''',
         ),
@@ -325,7 +323,7 @@ your local device.
 
 **Preview File**
 
-Tap here to preview the recently uploaded file.
+Show the contents of the file just uploaded.
 
 ''',
         ),
@@ -348,8 +346,8 @@ Tap here to preview the recently uploaded file.
 
 **Convert to JSON**
 
-Tap here to convert the PDF file to JSON format and upload both files.
-This will extract text from the PDF, structure it as JSON data, and upload both files to your Pod.
+Extract the text of the PDF just uploaded as structured JSON, and upload
+both the PDF and the JSON to your Pod.
 
 ''',
         ),

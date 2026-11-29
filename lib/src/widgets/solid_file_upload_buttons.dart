@@ -39,7 +39,47 @@ import 'solid_file_upload_config.dart';
 class SolidFileUploadButtons {
   const SolidFileUploadButtons._();
 
+  /// Builds an icon-only button for the main row, explained by [tooltip].
+  ///
+  /// 20261130 gjw The main row is icons only. Five labelled buttons sharing
+  /// one row were squeezed until their text was cut off; the tooltip, which
+  /// a MarkdownTooltip shows on a disabled button too, now says what each
+  /// one does.
+
+  static Widget _buildIconButton({
+    required IconData icon,
+    required String tooltip,
+    required bool busy,
+    required VoidCallback? onPressed,
+    required Color background,
+    required Color foreground,
+    bool showsProgress = false,
+  }) {
+    return MarkdownTooltip(
+      message: tooltip,
+      child: ElevatedButton(
+        onPressed: busy ? null : onPressed,
+        style: ElevatedButton.styleFrom(
+          padding: const EdgeInsets.symmetric(vertical: 16),
+          backgroundColor: background,
+          foregroundColor: foreground,
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+        ),
+        child: busy && showsProgress
+            ? const SizedBox(
+                width: 16,
+                height: 16,
+                child: CircularProgressIndicator(strokeWidth: 2),
+              )
+            : Icon(icon),
+      ),
+    );
+  }
+
   /// Builds the main upload button.
+  ///
+  /// [SolidFileUploadConfig.uploadTooltip] explains it when given, and
+  /// otherwise a tooltip headed by [SolidFileUploadConfig.uploadButtonText].
 
   static Widget buildUploadButton({
     required BuildContext context,
@@ -47,32 +87,25 @@ class SolidFileUploadButtons {
     required SolidFileUploadState state,
     required VoidCallback? onPressed,
   }) {
-    final uploadButton = ElevatedButton.icon(
-      onPressed: state.uploadInProgress ? null : onPressed,
-      icon: state.uploadInProgress
-          ? const SizedBox(
-              width: 16,
-              height: 16,
-              child: CircularProgressIndicator(strokeWidth: 2),
-            )
-          : const Icon(Icons.file_upload),
-      label: Text(config.uploadButtonText),
-      style: ElevatedButton.styleFrom(
-        padding: const EdgeInsets.symmetric(vertical: 16),
-        backgroundColor: Theme.of(context).colorScheme.primaryContainer,
-        foregroundColor: Theme.of(context).colorScheme.onPrimaryContainer,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-      ),
+    final colours = Theme.of(context).colorScheme;
+
+    return _buildIconButton(
+      icon: Icons.file_upload,
+      tooltip:
+          config.uploadTooltip ??
+          '''
+
+**${config.uploadButtonText}**
+
+Choose a file on this device to upload to the current folder of your Pod.
+
+''',
+      busy: state.uploadInProgress,
+      onPressed: onPressed,
+      background: colours.primaryContainer,
+      foreground: colours.onPrimaryContainer,
+      showsProgress: true,
     );
-
-    if (config.uploadTooltip != null) {
-      return MarkdownTooltip(
-        message: config.uploadTooltip!,
-        child: uploadButton,
-      );
-    }
-
-    return uploadButton;
   }
 
   /// Builds the CSV import button.
@@ -82,32 +115,22 @@ class SolidFileUploadButtons {
     required SolidFileUploadState state,
     required VoidCallback? onPressed,
   }) {
-    return MarkdownTooltip(
-      message: '''
+    final colours = Theme.of(context).colorScheme;
+
+    return _buildIconButton(
+      icon: Icons.table_chart,
+      tooltip: '''
 
 **Import CSV**
 
-Tap here to import data from a CSV file:
-
-- Select a CSV file from your device;
-
-- The data will be processed and added to your health records;
-
-- Please ensure the CSV follows the required format.
-
+Choose a CSV file on this device and add its rows to your records in this
+folder of your Pod. The file must follow the folder's CSV format.
 
 ''',
-      child: ElevatedButton.icon(
-        onPressed: state.importInProgress ? null : onPressed,
-        icon: const Icon(Icons.table_chart),
-        label: const Text('Import CSV'),
-        style: ElevatedButton.styleFrom(
-          padding: const EdgeInsets.symmetric(vertical: 16),
-          backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
-          foregroundColor: Theme.of(context).colorScheme.onSecondaryContainer,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        ),
-      ),
+      busy: state.importInProgress,
+      onPressed: onPressed,
+      background: colours.secondaryContainer,
+      foreground: colours.onSecondaryContainer,
     );
   }
 
@@ -118,32 +141,22 @@ Tap here to import data from a CSV file:
     required SolidFileUploadState state,
     required VoidCallback? onPressed,
   }) {
-    return MarkdownTooltip(
-      message: '''
+    final colours = Theme.of(context).colorScheme;
+
+    return _buildIconButton(
+      icon: Icons.download,
+      tooltip: '''
 
 **Export CSV**
 
-Tap here to export your health data to a CSV file:
-- Export your vaccination, blood pressure, or diary records
-
-- The data will be saved in a standard CSV format
-
-- You can use this file for backup or analysis
-
-- The export process is quick and efficient
+Save the records in this folder of your Pod to a CSV file on this device,
+for a backup or to analyse them elsewhere.
 
 ''',
-      child: ElevatedButton.icon(
-        onPressed: state.exportInProgress ? null : onPressed,
-        icon: const Icon(Icons.download),
-        label: const Text('Export CSV'),
-        style: ElevatedButton.styleFrom(
-          padding: const EdgeInsets.symmetric(vertical: 16),
-          backgroundColor: Theme.of(context).colorScheme.tertiaryContainer,
-          foregroundColor: Theme.of(context).colorScheme.onTertiaryContainer,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-        ),
-      ),
+      busy: state.exportInProgress,
+      onPressed: onPressed,
+      background: colours.tertiaryContainer,
+      foreground: colours.onTertiaryContainer,
     );
   }
 
@@ -154,16 +167,22 @@ Tap here to export your health data to a CSV file:
     required SolidFileUploadState state,
     required VoidCallback? onPressed,
   }) {
-    return ElevatedButton.icon(
-      onPressed: state.importInProgress ? null : onPressed,
-      icon: const Icon(Icons.person),
-      label: const Text('Import Profile'),
-      style: ElevatedButton.styleFrom(
-        padding: const EdgeInsets.symmetric(vertical: 16),
-        backgroundColor: Theme.of(context).colorScheme.secondaryContainer,
-        foregroundColor: Theme.of(context).colorScheme.onSecondaryContainer,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-      ),
+    final colours = Theme.of(context).colorScheme;
+
+    return _buildIconButton(
+      icon: Icons.person,
+      tooltip: '''
+
+**Import Profile**
+
+Choose a profile file on this device and save it as your profile in your
+Pod, replacing the one there.
+
+''',
+      busy: state.importInProgress,
+      onPressed: onPressed,
+      background: colours.secondaryContainer,
+      foreground: colours.onSecondaryContainer,
     );
   }
 
@@ -174,16 +193,21 @@ Tap here to export your health data to a CSV file:
     required SolidFileUploadState state,
     required VoidCallback? onPressed,
   }) {
-    return ElevatedButton.icon(
-      onPressed: state.exportInProgress ? null : onPressed,
-      icon: const Icon(Icons.download),
-      label: const Text('Export Profile'),
-      style: ElevatedButton.styleFrom(
-        padding: const EdgeInsets.symmetric(vertical: 16),
-        backgroundColor: Theme.of(context).colorScheme.tertiaryContainer,
-        foregroundColor: Theme.of(context).colorScheme.onTertiaryContainer,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-      ),
+    final colours = Theme.of(context).colorScheme;
+
+    return _buildIconButton(
+      icon: Icons.download,
+      tooltip: '''
+
+**Export Profile**
+
+Save your profile from your Pod to a file on this device.
+
+''',
+      busy: state.exportInProgress,
+      onPressed: onPressed,
+      background: colours.tertiaryContainer,
+      foreground: colours.onTertiaryContainer,
     );
   }
 
