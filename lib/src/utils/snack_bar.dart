@@ -30,9 +30,8 @@ library;
 
 import 'dart:async';
 
-import 'package:material_ui/material_ui.dart';
-
 import 'package:gap/gap.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:solidui/src/constants/ui_colors.dart';
 

@@ -31,10 +31,10 @@ library;
 
 // ignore_for_file: public_member_api_docs
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart' show Clipboard, ClipboardData;
 
 import 'package:markdown_tooltip/markdown_tooltip.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:solidpod/solidpod.dart'
     show
         cancelSolidAuthenticate,

@@ -30,9 +30,8 @@ library;
 
 import 'dart:async' show unawaited;
 
-import 'package:material_ui/material_ui.dart';
-
 import 'package:markdown_tooltip/markdown_tooltip.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:solidui/src/constants/solid_config.dart';
 import 'package:solidui/src/widgets/create_account_dialog.dart';

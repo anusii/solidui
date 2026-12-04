@@ -33,7 +33,6 @@ library;
 import 'dart:typed_data';
 
 import 'package:material_ui/material_ui.dart';
-
 import 'package:solidpod/solidpod.dart' show getWebId;
 
 import 'package:solidui/src/services/solid_owner_profile_service.dart';

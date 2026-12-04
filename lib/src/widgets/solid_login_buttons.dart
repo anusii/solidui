@@ -32,7 +32,6 @@ library;
 // ignore_for_file: public_member_api_docs
 
 import 'package:material_ui/material_ui.dart';
-
 import 'package:url_launcher/url_launcher.dart';
 
 import 'package:solidui/src/widgets/solid_login_helper.dart';

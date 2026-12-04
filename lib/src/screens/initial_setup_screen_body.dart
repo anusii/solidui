@@ -32,10 +32,9 @@
 
 library;
 
-import 'package:material_ui/material_ui.dart';
-
 import 'package:flutter_form_builder/flutter_form_builder.dart';
 import 'package:markdown_tooltip/markdown_tooltip.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:solidpod/solidpod.dart'
     show

@@ -29,7 +29,6 @@
 library;
 
 import 'package:material_ui/material_ui.dart';
-
 import 'package:path/path.dart' as path;
 
 import 'package:solidui/src/widgets/solid_format_info_card.dart';
