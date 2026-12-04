@@ -33,8 +33,8 @@ import 'dart:async';
 import 'dart:convert' show base64Decode;
 
 import 'package:flutter/foundation.dart';
-import 'package:material_ui/material_ui.dart' show Color;
 
+import 'package:material_ui/material_ui.dart' show Color;
 import 'package:solidpod/solidpod.dart';
 
 import 'package:solidui/src/utils/web_id_parser.dart';

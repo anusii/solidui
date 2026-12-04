@@ -31,8 +31,9 @@ library;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/rendering.dart';
+
+import 'package:material_ui/material_ui.dart';
 
 /// Output resolution (width = height) for the cropped avatar PNG.
 

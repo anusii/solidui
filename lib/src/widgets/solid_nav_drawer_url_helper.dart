@@ -29,7 +29,6 @@
 library;
 
 import 'package:material_ui/material_ui.dart';
-
 import 'package:url_launcher/url_launcher.dart';
 
 import 'package:solidui/src/utils/web_id_parser.dart';

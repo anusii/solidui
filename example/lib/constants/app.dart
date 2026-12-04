@@ -38,7 +38,8 @@ const String appTitle = 'DemoPod - Solid Pod Demonstrator';
 const titleBackgroundColor = Color(0xFFF0E4D7);
 
 // const dataFile = 'key-value.ttl';
-const dataFile = 'keyvalue/key-value.ttl';
+// const dataFile = 'keyvalue/key-value.ttl';
+const dataFile = 'text-data.ttl';
 
 //const dataFilePlain = 'key-value-plain.ttl';
 const dataFilePlain = dataFile;

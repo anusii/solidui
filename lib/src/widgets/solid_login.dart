@@ -34,7 +34,6 @@ library;
 import 'dart:async' show unawaited;
 
 import 'package:material_ui/material_ui.dart';
-
 import 'package:solidpod/solidpod.dart'
     show
         cancelSolidAuthenticate,

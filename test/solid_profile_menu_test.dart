@@ -75,8 +75,9 @@ void main() {
     mockWindowManager();
   });
 
-  testWidgets('offers Profile and Settings as separate entries',
-      (tester) async {
+  testWidgets('offers Profile and Settings as separate entries', (
+    tester,
+  ) async {
     await _openProfileMenu(tester);
 
     // Profile edits the person; Settings configures the app. One word for

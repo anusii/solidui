@@ -94,8 +94,9 @@ void main() {
     expect(find.text('Window Size'), findsOneWidget);
   });
 
-  testWidgets('opens the size fields at the current window size',
-      (tester) async {
+  testWidgets('opens the size fields at the current window size', (
+    tester,
+  ) async {
     await _pump(tester);
 
     expect(find.widgetWithText(TextField, '1000'), findsOneWidget);
@@ -113,8 +114,9 @@ void main() {
     expect(await SolidWindowSize.saved(), const Size(1280, 860));
   });
 
-  testWidgets('Save marks a size too small rather than taking it',
-      (tester) async {
+  testWidgets('Save marks a size too small rather than taking it', (
+    tester,
+  ) async {
     await _pump(tester);
 
     await tester.enterText(find.widgetWithText(TextField, '1000'), '40');

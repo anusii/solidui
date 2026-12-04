@@ -8,9 +8,8 @@
 
 library;
 
-import 'package:material_ui/material_ui.dart';
-
 import 'package:markdown_tooltip/markdown_tooltip.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:solidui/src/widgets/solid_login_helper.dart';

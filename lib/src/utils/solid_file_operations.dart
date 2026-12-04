@@ -29,7 +29,6 @@
 library;
 
 import 'package:material_ui/material_ui.dart';
-
 import 'package:solidpod/solidpod.dart' show PathType;
 
 import 'package:solidui/src/utils/solid_file_operations_delete.dart';

@@ -30,9 +30,8 @@
 
 library;
 
-import 'package:material_ui/material_ui.dart';
-
 import 'package:loading_indicator/loading_indicator.dart';
+import 'package:material_ui/material_ui.dart';
 
 export 'package:loading_indicator/loading_indicator.dart' show Indicator;
 

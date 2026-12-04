@@ -28,8 +28,9 @@
 
 library;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/scheduler.dart';
+
+import 'package:material_ui/material_ui.dart';
 
 import 'package:solidui/src/widgets/solid_invite_others_models.dart';
 import 'package:solidui/src/widgets/solid_nav_models.dart';

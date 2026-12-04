@@ -75,8 +75,9 @@ double _width(WidgetTester tester, String name) =>
     tester.getSize(find.byKey(ValueKey(name))).width;
 
 void main() {
-  testWidgets('a button alone on its row is as wide as one in a pair',
-      (tester) async {
+  testWidgets('a button alone on its row is as wide as one in a pair', (
+    tester,
+  ) async {
     await _pump(tester, ['LOGIN', 'CONTINUE', 'REGISTER']);
 
     final paired = _width(tester, 'LOGIN');

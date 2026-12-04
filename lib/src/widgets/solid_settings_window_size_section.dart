@@ -28,10 +28,10 @@
 
 library;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import 'package:markdown_tooltip/markdown_tooltip.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:solidui/src/utils/solid_window_size.dart';
 

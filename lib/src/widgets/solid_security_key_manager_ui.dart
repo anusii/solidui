@@ -29,7 +29,6 @@
 library;
 
 import 'package:material_ui/material_ui.dart';
-
 import 'package:solidpod/solidpod.dart' show AppInfo, getWebId;
 
 import 'package:solidui/src/widgets/solid_security_key_ui_helpers.dart';

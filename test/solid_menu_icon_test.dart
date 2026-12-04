@@ -49,8 +49,9 @@ void main() {
     mockWindowManager();
   });
 
-  testWidgets('the drawer button is straight lines while not logged in',
-      (tester) async {
+  testWidgets('the drawer button is straight lines while not logged in', (
+    tester,
+  ) async {
     // A narrow window, where the navigation collapses to the drawer button
     // and a bottom bar, which needs at least two entries.
 

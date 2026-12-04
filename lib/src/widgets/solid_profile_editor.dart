@@ -30,9 +30,8 @@ library;
 
 import 'dart:typed_data';
 
-import 'package:material_ui/material_ui.dart';
-
 import 'package:file_picker/file_picker.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:solidui/src/services/solid_login_status_notifier.dart';
 import 'package:solidui/src/services/solid_profile_notifier.dart';
