@@ -169,8 +169,8 @@ class _SolidBackupDialogState extends State<SolidBackupDialog> {
     final fileUri = await FilePicker.saveFile(
       dialogTitle: 'Save backup',
       fileName: fileName,
-      type: FileType.custom,
-      allowedExtensions: const [kBackupFileExtension],
+      // type: FileType.custom,
+      // allowedExtensions: const [kBackupFileExtension],
       bytes: bytes,
     );
     if (fileUri == null) return null;

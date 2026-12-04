@@ -321,15 +321,16 @@ class _FileServiceState extends State<FileService> {
               deleteInProgress)
           ? null
           : () async {
-              final dirPath = await FilePicker.getDirectoryPath(
+              final dirUri = await FilePicker.pickDirectory(
                 dialogTitle: 'Choose a directory to save file',
               );
 
-              if (dirPath == null) {
+              if (dirUri == null) {
                 // User canceled the picker
                 debugPrint('Download is cancelled');
               } else {
-                final localFilePath = path.join(dirPath, getRemoteFileName());
+                final localFilePath =
+                    path.join(dirUri.path, getRemoteFileName());
                 setState(() {
                   downloadFile = localFilePath;
                 });
@@ -381,10 +382,10 @@ class _FileServiceState extends State<FileService> {
               deleteInProgress)
           ? null
           : () async {
-              final dirPath = await FilePicker.getDirectoryPath(
+              final dirUri = await FilePicker.pickDirectory(
                 dialogTitle: 'Choose a directory to save file',
               );
-              if (dirPath == null) {
+              if (dirUri == null) {
                 // User canceled the picker
                 debugPrint('Download is cancelled');
               } else {
@@ -413,7 +414,7 @@ class _FileServiceState extends State<FileService> {
                       .getRange(3, uri.pathSegments.length)
                       .join('/');
 
-                  final localFilePath = path.join(dirPath, fileName);
+                  final localFilePath = path.join(dirUri.path, fileName);
 
                   setState(() {
                     downloadSharedFile = localFilePath;
