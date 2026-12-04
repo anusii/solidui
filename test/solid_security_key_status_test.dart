@@ -52,9 +52,7 @@ Future<void> _pump(WidgetTester tester, bool? isKeySaved) async {
 }
 
 void main() {
-  testWidgets('no key status is shown before it is determined', (
-    tester,
-  ) async {
+  testWidgets('no key status is shown before it is determined', (tester) async {
     await _pump(tester, null);
     expect(find.textContaining('Security Key'), findsNothing);
   });

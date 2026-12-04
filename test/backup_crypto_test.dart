@@ -201,8 +201,9 @@ void main() {
     });
 
     final compressed = const GZipEncoder().encodeBytes(utf8.encode(header));
-    final decompressed =
-        utf8.decode(const GZipDecoder().decodeBytes(compressed));
+    final decompressed = utf8.decode(
+      const GZipDecoder().decodeBytes(compressed),
+    );
 
     expect(decompressed, equals(header));
   });

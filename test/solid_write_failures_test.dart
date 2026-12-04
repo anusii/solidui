@@ -79,10 +79,10 @@ void main() {
 
   group('listener', () {
     Future<void> pump(WidgetTester tester) => tester.pumpWidget(
-          const MaterialApp(
-            home: SolidWriteFailureListener(child: Scaffold(body: Text('app'))),
-          ),
-        );
+      const MaterialApp(
+        home: SolidWriteFailureListener(child: Scaffold(body: Text('app'))),
+      ),
+    );
 
     testWidgets('shows a modal dialog for a failure', (tester) async {
       await pump(tester);

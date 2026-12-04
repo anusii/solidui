@@ -34,22 +34,12 @@ import 'dart:isolate';
 // File extensions copied verbatim (never treated as text for token
 // substitution).
 
-const _binaryExtensions = {
-  '.png',
-  '.jpg',
-  '.jpeg',
-  '.gif',
-  '.ico',
-  '.webp',
-};
+const _binaryExtensions = {'.png', '.jpg', '.jpeg', '.gif', '.ico', '.webp'};
 
 // Operating-system and editor cruft that must never be copied into a generated
 // project (and would otherwise break the text decoder).
 
-const _junkFiles = {
-  '.DS_Store',
-  'Thumbs.db',
-};
+const _junkFiles = {'.DS_Store', 'Thumbs.db'};
 
 // Dart reserved words that cannot be used as a package name.
 
@@ -93,7 +83,8 @@ Future<void> main(List<String> arguments) async {
 
   final appName = _pascalCase(projectName);
   final appTitle = args.title ?? '$appName - File Browser for Solid Pods';
-  final appDescription = args.description ??
+  final appDescription =
+      args.description ??
       '$appName - manage files on your personal online data store (POD).';
   final orgName = args.org;
 
@@ -151,11 +142,7 @@ Future<void> main(List<String> arguments) async {
   // the default main.dart and pubspec.yaml that flutter create produced.
 
   stdout.writeln('Applying the solidui template ...');
-  _renderTemplate(
-    source: templateDir,
-    target: outputDir,
-    tokens: tokens,
-  );
+  _renderTemplate(source: templateDir, target: outputDir, tokens: tokens);
 
   // Step 3: drop the default counter widget test, which references the
   // scaffolding flutter create generated rather than our app.
@@ -276,7 +263,8 @@ void _patchAndroidRedirectScheme(Directory output, String scheme) {
     if (content.contains(placeholder)) return;
     final patched = content.replaceFirstMapped(
       RegExp(r'versionName = flutter\.versionName\n'),
-      (m) => '${m[0]}        manifestPlaceholders.putAll(mapOf(\n'
+      (m) =>
+          '${m[0]}        manifestPlaceholders.putAll(mapOf(\n'
           '            "$placeholder" to "$scheme",\n'
           '        ))\n',
     );
@@ -322,7 +310,8 @@ void _patchIosUrlScheme(Directory output, String scheme) {
 
   // Register the custom scheme so iOS can return to the app after login.
 
-  final block = '''
+  final block =
+      '''
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
@@ -388,19 +377,15 @@ Future<bool> _runFlutterCreate({
   required Directory output,
 }) async {
   stdout.writeln('Running flutter create ...');
-  return _runProcess(
-    'flutter',
-    [
-      'create',
-      '--project-name',
-      projectName,
-      '--org',
-      org,
-      '--no-pub',
-      output.path,
-    ],
-    null,
-  );
+  return _runProcess('flutter', [
+    'create',
+    '--project-name',
+    projectName,
+    '--org',
+    org,
+    '--no-pub',
+    output.path,
+  ], null);
 }
 
 Future<bool> _runProcess(
@@ -418,8 +403,9 @@ Future<bool> _runProcess(
     );
     final code = await process.exitCode;
     if (code != 0) {
-      stderr
-          .writeln('Error: `$executable ${args.join(' ')}` exited with $code.');
+      stderr.writeln(
+        'Error: `$executable ${args.join(' ')}` exited with $code.',
+      );
       return false;
     }
     return true;

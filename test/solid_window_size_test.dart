@@ -48,30 +48,29 @@ void mockWindowManager() {
   resizedTo = null;
 
   TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
-      .setMockMethodCallHandler(
-    const MethodChannel('window_manager'),
-    (call) async {
-      switch (call.method) {
-        case 'getBounds':
-          return <String, dynamic>{
-            'x': 0.0,
-            'y': 0.0,
-            'width': mockWindow.width,
-            'height': mockWindow.height,
-          };
-        case 'setBounds':
-          final arguments = call.arguments as Map<dynamic, dynamic>;
-          resizedTo = Size(
-            arguments['width'] as double,
-            arguments['height'] as double,
-          );
+      .setMockMethodCallHandler(const MethodChannel('window_manager'), (
+        call,
+      ) async {
+        switch (call.method) {
+          case 'getBounds':
+            return <String, dynamic>{
+              'x': 0.0,
+              'y': 0.0,
+              'width': mockWindow.width,
+              'height': mockWindow.height,
+            };
+          case 'setBounds':
+            final arguments = call.arguments as Map<dynamic, dynamic>;
+            resizedTo = Size(
+              arguments['width'] as double,
+              arguments['height'] as double,
+            );
 
-          return null;
-        default:
-          return null;
-      }
-    },
-  );
+            return null;
+          default:
+            return null;
+        }
+      });
 }
 
 void main() {
