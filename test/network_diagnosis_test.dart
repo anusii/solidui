@@ -51,10 +51,7 @@ void main() {
         NetworkStatus.unreachable,
       );
 
-      expect(
-        message,
-        contains('pods.solidcommunity.au is not responding'),
-      );
+      expect(message, contains('pods.solidcommunity.au is not responding'));
     });
 
     test('reachable rules the connection out', () {
@@ -99,10 +96,7 @@ void main() {
         NetworkStatus.unreachable,
       );
 
-      expect(
-        message,
-        contains('pods.solidcommunity.au is not responding'),
-      );
+      expect(message, contains('pods.solidcommunity.au is not responding'));
     });
   });
 
@@ -111,19 +105,18 @@ void main() {
       expect(await diagnoseConnection('   '), NetworkStatus.unknown);
     });
 
-    test('a name that cannot be looked up is an unknown host, or offline',
-        () async {
-      // 20260915 gjw .invalid is reserved by RFC 2606 and never resolves. The
-      // outcome depends on the machine running the test: with the internet up
-      // this is an unknown host, and on a disconnected machine it is offline.
+    test(
+      'a name that cannot be looked up is an unknown host, or offline',
+      () async {
+        // 20260915 gjw .invalid is reserved by RFC 2606 and never resolves. The
+        // outcome depends on the machine running the test: with the internet up
+        // this is an unknown host, and on a disconnected machine it is offline.
 
-      final status = await diagnoseConnection('https://no.such.host.invalid');
+        final status = await diagnoseConnection('https://no.such.host.invalid');
 
-      expect(
-        status,
-        anyOf(NetworkStatus.unknownHost, NetworkStatus.offline),
-      );
-    });
+        expect(status, anyOf(NetworkStatus.unknownHost, NetworkStatus.offline));
+      },
+    );
 
     test('a genuinely reachable host is reported reachable', () async {
       // 20260915 gjw Guards against a control-host-only reachability check:

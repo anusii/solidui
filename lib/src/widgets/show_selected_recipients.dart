@@ -31,7 +31,6 @@
 library;
 
 import 'package:material_ui/material_ui.dart';
-
 import 'package:solidpod/solidpod.dart' show RecipientType;
 
 import 'package:solidui/solidui.dart' show smallGapV, RecipientTextStyle;

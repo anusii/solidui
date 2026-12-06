@@ -30,11 +30,10 @@
 
 library;
 
-import 'package:material_ui/material_ui.dart';
-
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:gap/gap.dart';
 import 'package:markdown_tooltip/markdown_tooltip.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -340,6 +339,9 @@ class SolidAbout {
     // each are now sections of the one Settings dialogue, reached from the
     // profile menu so that the word Settings names one thing in one place.
     // About is left to be about the app.
+    //
+    // 20261206 gjw The profile menu's Settings entry is now part of its
+    // Profile entry, the settings following the profile in one dialogue.
     //
     // An app with [enableProfile] turned off has no profile menu to reach
     // Settings through, so it keeps the button here rather than losing its

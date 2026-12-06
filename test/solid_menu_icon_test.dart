@@ -28,10 +28,9 @@
 
 library;
 
-import 'package:material_ui/material_ui.dart';
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:markdown_tooltip/markdown_tooltip.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:solidui/src/widgets/solid_nav_models.dart';
@@ -49,8 +48,9 @@ void main() {
     mockWindowManager();
   });
 
-  testWidgets('the drawer button is straight lines while not logged in',
-      (tester) async {
+  testWidgets('the drawer button is straight lines while not logged in', (
+    tester,
+  ) async {
     // A narrow window, where the navigation collapses to the drawer button
     // and a bottom bar, which needs at least two entries.
 

@@ -29,9 +29,9 @@
 library;
 
 import 'package:flutter/foundation.dart';
-import 'package:material_ui/material_ui.dart';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:solidui/src/widgets/solid_nav_bottom_bar.dart';
 import 'package:solidui/src/widgets/solid_nav_models.dart';
@@ -53,28 +53,27 @@ Widget _buildBar({
 }
 
 void main() {
-  testWidgets(
-    'shows all tabs directly when none are marked for overflow',
-    (tester) async {
-      debugDefaultTargetPlatformOverride = TargetPlatform.android;
-      try {
-        const tabs = [
-          SolidNavTab(title: 'Home', icon: Icons.home),
-          SolidNavTab(title: 'Files', icon: Icons.folder),
-        ];
+  testWidgets('shows all tabs directly when none are marked for overflow', (
+    tester,
+  ) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    try {
+      const tabs = [
+        SolidNavTab(title: 'Home', icon: Icons.home),
+        SolidNavTab(title: 'Files', icon: Icons.folder),
+      ];
 
-        await tester.pumpWidget(
-          _buildBar(tabs: tabs, selectedIndex: 0, onTabSelected: (_) {}),
-        );
+      await tester.pumpWidget(
+        _buildBar(tabs: tabs, selectedIndex: 0, onTabSelected: (_) {}),
+      );
 
-        expect(find.text('Home'), findsOneWidget);
-        expect(find.text('Files'), findsOneWidget);
-        expect(find.text('More'), findsNothing);
-      } finally {
-        debugDefaultTargetPlatformOverride = null;
-      }
-    },
-  );
+      expect(find.text('Home'), findsOneWidget);
+      expect(find.text('Files'), findsOneWidget);
+      expect(find.text('More'), findsNothing);
+    } finally {
+      debugDefaultTargetPlatformOverride = null;
+    }
+  });
 
   testWidgets(
     'collapses tabs marked showInOverflow into a More button on mobile',
@@ -120,30 +119,29 @@ void main() {
     },
   );
 
-  testWidgets(
-    'collapses tabs into overflow on narrow desktop layouts too',
-    (tester) async {
-      debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
-      try {
-        const tabs = [
-          SolidNavTab(title: 'Home', icon: Icons.home),
-          SolidNavTab(
-            title: 'Settings',
-            icon: Icons.settings,
-            showInOverflow: true,
-          ),
-        ];
+  testWidgets('collapses tabs into overflow on narrow desktop layouts too', (
+    tester,
+  ) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.macOS;
+    try {
+      const tabs = [
+        SolidNavTab(title: 'Home', icon: Icons.home),
+        SolidNavTab(
+          title: 'Settings',
+          icon: Icons.settings,
+          showInOverflow: true,
+        ),
+      ];
 
-        await tester.pumpWidget(
-          _buildBar(tabs: tabs, selectedIndex: 0, onTabSelected: (_) {}),
-        );
+      await tester.pumpWidget(
+        _buildBar(tabs: tabs, selectedIndex: 0, onTabSelected: (_) {}),
+      );
 
-        expect(find.text('Home'), findsOneWidget);
-        expect(find.text('Settings'), findsNothing);
-        expect(find.text('More'), findsOneWidget);
-      } finally {
-        debugDefaultTargetPlatformOverride = null;
-      }
-    },
-  );
+      expect(find.text('Home'), findsOneWidget);
+      expect(find.text('Settings'), findsNothing);
+      expect(find.text('More'), findsOneWidget);
+    } finally {
+      debugDefaultTargetPlatformOverride = null;
+    }
+  });
 }

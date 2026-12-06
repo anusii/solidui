@@ -29,8 +29,8 @@
 library;
 
 import 'package:flutter/foundation.dart';
-import 'package:material_ui/material_ui.dart';
 
+import 'package:material_ui/material_ui.dart';
 import 'package:solidpod/solidpod.dart' show KeyManager;
 
 /// Service for managing security keys used for Pod encryption in Solid

@@ -1,9 +1,8 @@
 // Tests for SolidWriteFailures and SolidWriteFailureListener — reporting
 // failures from Pod writes that nothing awaits.
 
-import 'package:material_ui/material_ui.dart';
-
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:solidui/solidui.dart';
 
@@ -79,10 +78,10 @@ void main() {
 
   group('listener', () {
     Future<void> pump(WidgetTester tester) => tester.pumpWidget(
-          const MaterialApp(
-            home: SolidWriteFailureListener(child: Scaffold(body: Text('app'))),
-          ),
-        );
+      const MaterialApp(
+        home: SolidWriteFailureListener(child: Scaffold(body: Text('app'))),
+      ),
+    );
 
     testWidgets('shows a modal dialog for a failure', (tester) async {
       await pump(tester);

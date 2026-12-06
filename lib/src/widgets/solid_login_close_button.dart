@@ -28,9 +28,8 @@
 
 library;
 
-import 'package:material_ui/material_ui.dart';
-
 import 'package:markdown_tooltip/markdown_tooltip.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Close the login page and carry on into the app without logging in.
 ///

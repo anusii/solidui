@@ -40,13 +40,12 @@ bool _loading({
   bool assetsResolved = true,
   bool checkingAutoLogin = false,
   bool skipping = false,
-}) =>
-    solidLoginIsLoading(
-      skipDecided: skipDecided,
-      assetsResolved: assetsResolved,
-      checkingAutoLogin: checkingAutoLogin,
-      skipping: skipping,
-    );
+}) => solidLoginIsLoading(
+  skipDecided: skipDecided,
+  assetsResolved: assetsResolved,
+  checkingAutoLogin: checkingAutoLogin,
+  skipping: skipping,
+);
 
 void main() {
   // 20261007 gjw THIS IS THE FLASH, as a single line. The skip decision

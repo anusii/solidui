@@ -28,9 +28,8 @@
 
 library;
 
-import 'package:material_ui/material_ui.dart';
-
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:solidui/src/utils/solid_window_size.dart';
@@ -94,8 +93,9 @@ void main() {
     expect(find.text('Window Size'), findsOneWidget);
   });
 
-  testWidgets('opens the size fields at the current window size',
-      (tester) async {
+  testWidgets('opens the size fields at the current window size', (
+    tester,
+  ) async {
     await _pump(tester);
 
     expect(find.widgetWithText(TextField, '1000'), findsOneWidget);
@@ -113,8 +113,9 @@ void main() {
     expect(await SolidWindowSize.saved(), const Size(1280, 860));
   });
 
-  testWidgets('Save marks a size too small rather than taking it',
-      (tester) async {
+  testWidgets('Save marks a size too small rather than taking it', (
+    tester,
+  ) async {
     await _pump(tester);
 
     await tester.enterText(find.widgetWithText(TextField, '1000'), '40');

@@ -28,14 +28,14 @@
 
 library;
 
-import 'package:material_ui/material_ui.dart';
-
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:solidui/src/widgets/solid_nav_models.dart';
-import 'package:solidui/src/widgets/solid_preferences_dialog.dart';
+import 'package:solidui/src/widgets/solid_preferences_sections.dart';
 import 'package:solidui/src/widgets/solid_profile_avatar.dart';
+import 'package:solidui/src/widgets/solid_profile_editor.dart';
 import 'package:solidui/src/widgets/solid_scaffold.dart';
 import 'package:solidui/src/widgets/solid_scaffold_models.dart';
 
@@ -75,24 +75,29 @@ void main() {
     mockWindowManager();
   });
 
-  testWidgets('offers Profile and Settings as separate entries',
-      (tester) async {
+  testWidgets('offers Profile with no Settings entry beside it', (
+    tester,
+  ) async {
     await _openProfileMenu(tester);
 
-    // Profile edits the person; Settings configures the app. One word for
-    // both was the confusion this menu is built to avoid.
+    // Settings would clash with an app's own Settings menu item, so the app's
+    // settings follow the profile in the Profile dialog instead.
 
     expect(find.text('Profile'), findsOneWidget);
-    expect(find.text('Settings'), findsOneWidget);
+    expect(find.text('Settings'), findsNothing);
   });
 
-  testWidgets('Settings opens the sectioned settings dialogue', (tester) async {
+  testWidgets('Profile shows the settings sections below the profile', (
+    tester,
+  ) async {
     await _openProfileMenu(tester);
 
-    await tester.tap(find.text('Settings'));
+    await tester.tap(find.text('Profile'));
     await tester.pumpAndSettle();
 
-    expect(find.byType(SolidPreferencesDialog), findsOneWidget);
+    expect(find.byType(SolidProfileEditor), findsOneWidget);
+    expect(find.byType(SolidPreferencesSections), findsOneWidget);
     expect(find.text('Window Size'), findsOneWidget);
+    expect(find.text('Default'), findsOneWidget);
   });
 }

@@ -30,15 +30,7 @@ library;
 
 import 'package:material_ui/material_ui.dart';
 
-import 'package:solidui/src/utils/is_desktop.dart';
-import 'package:solidui/src/utils/solid_skip_login.dart';
-import 'package:solidui/src/widgets/solid_preferences_appbar_defaults.dart';
-import 'package:solidui/src/widgets/solid_preferences_button_order.dart';
-import 'package:solidui/src/widgets/solid_preferences_models.dart';
-import 'package:solidui/src/widgets/solid_preferences_notifier.dart';
-import 'package:solidui/src/widgets/solid_settings_login_section.dart';
-import 'package:solidui/src/widgets/solid_settings_menu_section.dart';
-import 'package:solidui/src/widgets/solid_settings_window_size_section.dart';
+import 'package:solidui/src/widgets/solid_preferences_sections.dart';
 
 /// A dialogue of user settings, one section for each group of them: the
 /// AppBar button order, where the menu sits on a narrow screen, the size of
@@ -48,6 +40,10 @@ import 'package:solidui/src/widgets/solid_settings_window_size_section.dart';
 /// menu preferences, one running on the web where there is no window to
 /// size, or one that requires a login, simply shows fewer sections. Adding a section here adds it to every
 /// solidui app.
+///
+/// The sections themselves are [SolidPreferencesSections], which
+/// the Profile dialogue also shows below the profile. This dialogue remains
+/// for an app with no profile menu, reached from its About dialogue.
 
 class SolidPreferencesDialog extends StatefulWidget {
   /// Optional callback when preferences are saved.
@@ -105,108 +101,24 @@ class SolidPreferencesDialog extends StatefulWidget {
 }
 
 class _SolidPreferencesDialogState extends State<SolidPreferencesDialog> {
-  late List<SolidAppBarActionItem> _appBarActions;
-  late bool _menuInBottomBar;
-  bool _showLoginPage = !SolidSkipLogin.skipping;
-
-  // The window size section loads and applies its own values, so the dialogue
-  // reaches it through its state rather than holding them here.
-
-  final GlobalKey<SolidSettingsWindowSizeSectionState> _windowSize =
-      GlobalKey<SolidSettingsWindowSizeSectionState>();
-
-  /// There is no window to size on the web or a phone.
-
-  bool get _showWindowSection => isDesktop;
-
-  /// Only an app that can be used without a Pod has a login page to skip.
-
-  bool get _showLoginSection => SolidSkipLogin.offered;
-
-  @override
-  void initState() {
-    super.initState();
-    _loadCurrentPreferences();
-  }
-
-  void _loadCurrentPreferences() {
-    final config = solidPreferencesNotifier.config;
-    _appBarActions = List.from(config.appBarActions);
-    _menuInBottomBar = solidPreferencesNotifier.menuInBottomBarForScaffold(
-      widget.scaffoldMenuInBottomBar,
-    );
-  }
-
-  void _onReorder(int oldIndex, int newIndex) {
-    setState(() {
-      // newIndex is already adjusted by ReorderableListView.onReorderItem
-      // (see solid_preferences_button_order.dart). No manual `-= 1`
-      // shift needed.
-      final item = _appBarActions.removeAt(oldIndex);
-      _appBarActions.insert(newIndex, item);
-
-      // Update order values.
-
-      for (int i = 0; i < _appBarActions.length; i++) {
-        _appBarActions[i] = _appBarActions[i].copyWith(order: i);
-      }
-    });
-  }
-
-  void _onOverflowChanged(int index, bool? value) {
-    if (value == null) return;
-    setState(() {
-      _appBarActions[index] = _appBarActions[index].copyWith(
-        showInOverflow: value,
-      );
-    });
-  }
-
-  void _onVisibilityChanged(int index, bool? value) {
-    if (value == null) return;
-    setState(() {
-      _appBarActions[index] = _appBarActions[index].copyWith(isVisible: value);
-    });
-  }
+  final GlobalKey<SolidPreferencesSectionsState> _sections =
+      GlobalKey<SolidPreferencesSectionsState>();
 
   /// Save every section, and close — unless a section reports that what the
   /// user typed cannot be used, in which case it has marked the field and the
   /// dialogue stays open on it.
 
   Future<void> _savePreferences() async {
-    if (_showWindowSection) {
-      final saved = await _windowSize.currentState?.save() ?? true;
-      if (!saved) return;
-    }
+    final saved = await _sections.currentState?.save() ?? true;
+    if (!saved) return;
 
-    if (_showLoginSection) await SolidSkipLogin.setSkipping(!_showLoginPage);
-
-    final newConfig = SolidPreferencesConfig(appBarActions: _appBarActions);
-
-    solidPreferencesNotifier.setConfig(newConfig);
-    solidPreferencesNotifier.setMenuInBottomBar(_menuInBottomBar);
     widget.onSave?.call();
 
     if (mounted) Navigator.of(context).pop();
   }
 
-  /// Put every section back to its default, leaving the dialogue open so the
-  /// user can see what that means before saving it.
-
-  void _resetToDefault() {
-    setState(() {
-      _appBarActions = solidDefaultAppBarActions(_appBarActions);
-      _menuInBottomBar = widget.scaffoldMenuInBottomBar;
-      _showLoginPage = !SolidSkipLogin.appDefault;
-    });
-
-    _windowSize.currentState?.restoreDefault();
-  }
-
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
     return AlertDialog(
       title: Row(
         children: [
@@ -218,52 +130,11 @@ class _SolidPreferencesDialogState extends State<SolidPreferencesDialog> {
       content: SizedBox(
         width: 400,
         child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (widget.showAppBarSection) ...[
-                _sectionHeader(theme, 'Button Order'),
-                const SizedBox(height: 8),
-                SolidPreferencesButtonOrderSection(
-                  appBarActions: _appBarActions,
-                  onReorder: _onReorder,
-                  onVisibilityChanged: _onVisibilityChanged,
-                  onOverflowChanged: _onOverflowChanged,
-                ),
-              ],
-              if (widget.showMenuSection) ...[
-                _sectionDivider(widget.showAppBarSection),
-                _sectionHeader(theme, 'Menu Layout'),
-                const SizedBox(height: 8),
-                SolidSettingsMenuSection(
-                  menuInBottomBar: _menuInBottomBar,
-                  onChanged: (value) =>
-                      setState(() => _menuInBottomBar = value),
-                ),
-              ],
-              if (_showWindowSection) ...[
-                _sectionDivider(
-                  widget.showAppBarSection || widget.showMenuSection,
-                ),
-                _sectionHeader(theme, 'Window Size'),
-                const SizedBox(height: 8),
-                SolidSettingsWindowSizeSection(key: _windowSize),
-              ],
-              if (_showLoginSection) ...[
-                _sectionDivider(
-                  widget.showAppBarSection ||
-                      widget.showMenuSection ||
-                      _showWindowSection,
-                ),
-                _sectionHeader(theme, 'Login Page'),
-                const SizedBox(height: 8),
-                SolidSettingsLoginSection(
-                  showLoginPage: _showLoginPage,
-                  onChanged: (value) => setState(() => _showLoginPage = value),
-                ),
-              ],
-            ],
+          child: SolidPreferencesSections(
+            key: _sections,
+            showAppBarSection: widget.showAppBarSection,
+            showMenuSection: widget.showMenuSection,
+            scaffoldMenuInBottomBar: widget.scaffoldMenuInBottomBar,
           ),
         ),
       ),
@@ -275,7 +146,7 @@ class _SolidPreferencesDialogState extends State<SolidPreferencesDialog> {
           runSpacing: 8,
           children: [
             TextButton(
-              onPressed: _resetToDefault,
+              onPressed: () => _sections.currentState?.restoreDefault(),
               child: const Text('Default'),
             ),
             Row(
@@ -297,16 +168,4 @@ class _SolidPreferencesDialogState extends State<SolidPreferencesDialog> {
       ],
     );
   }
-
-  Widget _sectionHeader(ThemeData theme, String title) {
-    return Text(
-      title,
-      style: theme.textTheme.titleMedium?.copyWith(fontWeight: FontWeight.bold),
-    );
-  }
-
-  /// A rule between sections, but not above the first one shown.
-
-  Widget _sectionDivider(bool afterAnotherSection) =>
-      afterAnotherSection ? const Divider(height: 32) : const SizedBox.shrink();
 }

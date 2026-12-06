@@ -28,10 +28,9 @@
 
 library;
 
-import 'package:material_ui/material_ui.dart';
-
 import 'package:gap/gap.dart';
 import 'package:markdown_tooltip/markdown_tooltip.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:solidui/src/services/solid_login_status_notifier.dart';
 import 'package:solidui/src/widgets/solid_about_models.dart';

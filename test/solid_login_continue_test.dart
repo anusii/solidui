@@ -28,23 +28,21 @@
 
 library;
 
-import 'package:material_ui/material_ui.dart';
-
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:solidui/solidui.dart';
 
 SolidLogin _login({
   ContinueButtonStyle continueButtonStyle = const ContinueButtonStyle(),
   bool? required,
-}) =>
-    SolidLogin(
-      clientId: 'https://example.org/client-profile.jsonld',
-      redirectUris: const ['http://localhost:4400/redirect.html'],
-      continueButtonStyle: continueButtonStyle,
-      required: required,
-      child: const SizedBox(),
-    );
+}) => SolidLogin(
+  clientId: 'https://example.org/client-profile.jsonld',
+  redirectUris: const ['http://localhost:4400/redirect.html'],
+  continueButtonStyle: continueButtonStyle,
+  required: required,
+  child: const SizedBox(),
+);
 
 void main() {
   test('CONTINUE and INFO are hidden by default', () {

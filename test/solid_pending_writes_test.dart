@@ -22,9 +22,8 @@ void main() {
     var done = false;
 
     // Fire and forget, exactly as a star toggle or reorder does.
-    SolidPendingWrites.track(
-      write.future.whenComplete(() => done = true),
-    ).ignore();
+    SolidPendingWrites.track(write.future.whenComplete(() => done = true))
+        .ignore();
 
     expect(SolidPendingWrites.hasPending, isTrue);
 
@@ -61,17 +60,19 @@ void main() {
     expect(await pending, isTrue);
   });
 
-  test('a failing write still clears, and the error still propagates',
-      () async {
-    final write = Completer<void>();
-    final tracked = SolidPendingWrites.track(write.future);
+  test(
+    'a failing write still clears, and the error still propagates',
+    () async {
+      final write = Completer<void>();
+      final tracked = SolidPendingWrites.track(write.future);
 
-    write.completeError(StateError('pod unreachable'));
+      write.completeError(StateError('pod unreachable'));
 
-    await expectLater(tracked, throwsStateError);
-    expect(SolidPendingWrites.hasPending, isFalse);
-    expect(await SolidPendingWrites.settle(), isTrue);
-  });
+      await expectLater(tracked, throwsStateError);
+      expect(SolidPendingWrites.hasPending, isFalse);
+      expect(await SolidPendingWrites.settle(), isTrue);
+    },
+  );
 
   test('settle gives up rather than trapping the user in the app', () async {
     final wedged = Completer<void>();

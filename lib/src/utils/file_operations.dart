@@ -29,7 +29,6 @@
 library;
 
 import 'package:material_ui/material_ui.dart';
-
 import 'package:solidpod/solidpod.dart';
 
 import 'package:solidui/src/models/file_item.dart';

@@ -28,10 +28,10 @@
 
 library;
 
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import 'package:solidui/src/widgets/solid_about_button.dart';
 import 'package:solidui/src/widgets/solid_about_models.dart';
@@ -42,14 +42,14 @@ import 'package:solidui/src/widgets/solid_about_models.dart';
 void mockPackageInfo() {
   TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
       .setMockMethodCallHandler(
-    const MethodChannel('dev.fluttercommunity.plus/package_info'),
-    (call) async => <String, dynamic>{
-      'appName': 'Test',
-      'packageName': 'au.com.example.test',
-      'version': '1.0.0',
-      'buildNumber': '1',
-    },
-  );
+        const MethodChannel('dev.fluttercommunity.plus/package_info'),
+        (call) async => <String, dynamic>{
+          'appName': 'Test',
+          'packageName': 'au.com.example.test',
+          'version': '1.0.0',
+          'buildNumber': '1',
+        },
+      );
 }
 
 /// Open the About dialogue for [config] and settle it.
@@ -87,8 +87,9 @@ void main() {
     expect(find.widgetWithText(TextButton, 'Settings'), findsNothing);
   });
 
-  testWidgets('About keeps Settings when there is no profile menu',
-      (tester) async {
+  testWidgets('About keeps Settings when there is no profile menu', (
+    tester,
+  ) async {
     // Without a profile menu there is nowhere else to reach the settings
     // from, so the button stays here rather than the app losing them.
 
@@ -100,8 +101,9 @@ void main() {
     expect(find.widgetWithText(TextButton, 'Settings'), findsOneWidget);
   });
 
-  testWidgets('an app offering no sections gets no Settings button',
-      (tester) async {
+  testWidgets('an app offering no sections gets no Settings button', (
+    tester,
+  ) async {
     await _openAbout(
       tester,
       const SolidAboutConfig(
