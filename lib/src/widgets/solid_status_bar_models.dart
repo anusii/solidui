@@ -1,6 +1,6 @@
 /// Solid Status Bar Models.
 ///
-// Time-stamp: <Wednesday 2026-03-25 08:57:39 +1100 Graham Williams>
+// Time-stamp: <Tuesday 2026-12-08 13:30:12 +1100 Graham Williams>
 ///
 /// Copyright (C) 2025, Software Innovation Institute, ANU.
 ///
@@ -241,9 +241,9 @@ class SolidLoginStatus {
 
     **Login Status**
 
-    You are currently logged in to your Pod on your Solid
-    Server and so your data is privately accessible from your Pod.  Tap here to
-    log out from the Solid Server $webId.
+    You are currently logged in to your Pod on your Solid Server and so your
+    data is privately accessible from your Pod.  Tap here to log out from the
+    Solid Server $webId.
 
     ''';
   }
@@ -257,9 +257,12 @@ class SolidLoginStatus {
 
     **Login Status**
 
-    You are currently **not** logged in.  To read and write
-    your private data from your Pod on your Solid Server you need to be logged
-    in. Tap here to log in.
+    You are currently **not** logged in to your Pod.  Login in is generally
+    optional for an app which may be staoring data locally on your device when
+    not logged in. To read and write private data from a Pod on your Solid
+    Server you need to be logged in. This will also support sharing your data
+    across devices and, if you so choose, sharing data with other
+    users/Pods. Tap here to log in.
 
     ''';
   }
@@ -341,9 +344,10 @@ class SolidSecurityKeyStatus {
 
 **Security Key Manager**
 
-Tap here to manage your security key settings, view your current security key
-status, save a new security key, or remove an existing security key. Your
-security key is essential for encrypting and protecting your data.
+Your security key is essential for encrypting and protecting any data stored on
+your Pod.  Tap here to manage your security key settings, view your current
+security key status, save a new security key, or remove an existing security
+key.
 
 ''';
   }
