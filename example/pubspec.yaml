@@ -24,10 +24,6 @@ dependencies:
 dev_dependencies:
   flutter_lints: ^6.0.0
   
-# dependency_overrides: 
-#   solidpod:
-#     path: ../../solidpod
-
 flutter:
   uses-material-design: true
   config:
