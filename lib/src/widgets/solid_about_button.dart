@@ -340,6 +340,9 @@ class SolidAbout {
     // profile menu so that the word Settings names one thing in one place.
     // About is left to be about the app.
     //
+    // 20261206 gjw The profile menu's Settings entry is now part of its
+    // Profile entry, the settings following the profile in one dialogue.
+    //
     // An app with [enableProfile] turned off has no profile menu to reach
     // Settings through, so it keeps the button here rather than losing its
     // settings altogether. Each app's existing flags still decide which

@@ -41,14 +41,13 @@ import 'package:solidui/src/widgets/change_password_dialog.dart';
 import 'package:solidui/src/widgets/solid_about_models.dart';
 import 'package:solidui/src/widgets/solid_backup_dialog.dart';
 import 'package:solidui/src/widgets/solid_pod_refresh.dart';
-import 'package:solidui/src/widgets/solid_preferences_dialog.dart';
 import 'package:solidui/src/widgets/solid_profile_avatar.dart';
 import 'package:solidui/src/widgets/solid_profile_editor.dart';
 
 /// Avatar chip surfaced on the right of the AppBar when user profiles
 /// are enabled. Tapping the avatar opens a small popup menu that hosts
-/// the Profile entry (display name, avatar, and privacy controls), the
-/// Settings entry (the app's own preferences) and an auth entry
+/// the Profile entry (display name, avatar, and privacy controls, followed
+/// by the app's own preferences), the Pod entries, and an auth entry
 /// (Logout when signed in, Login when signed out).
 
 class SolidProfileMenuChip extends StatefulWidget {
@@ -58,7 +57,8 @@ class SolidProfileMenuChip extends StatefulWidget {
   final void Function(BuildContext)? onLogin;
 
   /// The About configuration, read for which settings sections this app
-  /// offers. Settings is left out of the menu when it offers none.
+  /// offers below the profile. The Profile dialog shows none when it offers
+  /// none.
 
   final SolidAboutConfig? aboutConfig;
 
@@ -128,7 +128,7 @@ class SolidProfileMenuChipState extends State<SolidProfileMenuChip> {
 
   /// Whether this app offers any settings section of its own. The window
   /// size section is desktop-only, so on the web an app that has turned off
-  /// both preference flags has nothing to show and no Settings entry.
+  /// both preference flags has no settings to show below the profile.
 
   bool get _hasSettings {
     final config = widget.aboutConfig;
@@ -141,16 +141,11 @@ class SolidProfileMenuChipState extends State<SolidProfileMenuChip> {
   void _handleSelection(String value) {
     switch (value) {
       case 'profile':
-        SolidProfileEditor.show(context);
-        break;
-      case 'settings':
-        SolidPreferencesDialog.show(
+        SolidProfileEditor.show(
           context,
-          showAppBarSection: widget.aboutConfig?.showLayoutPreferences ?? true,
-          showMenuSection:
-              widget.aboutConfig?.showMenuLayoutPreferences ?? true,
-          scaffoldMenuInBottomBar:
-              widget.aboutConfig?.scaffoldMenuInBottomBar ?? true,
+          settingsConfig: _hasSettings
+              ? widget.aboutConfig ?? const SolidAboutConfig()
+              : null,
         );
         break;
       case 'refresh_from_pod':
@@ -246,6 +241,10 @@ class SolidProfileMenuChipState extends State<SolidProfileMenuChip> {
               // moved here from the About dialogue, which left the one word
               // naming two unrelated dialogues. This one edits the profile,
               // so that is what it is now called.
+              //
+              // 20261206 gjw The app's settings, a separate Settings entry
+              // here until now, follow the profile in the same dialog. An
+              // app's own Settings menu item no longer has a namesake here.
 
               items.add(
                 const PopupMenuItem<String>(
@@ -255,7 +254,10 @@ class SolidProfileMenuChipState extends State<SolidProfileMenuChip> {
                         '**Profile**\n\n'
                         'Manage your profile including your display name, '
                         'avatar, and '
-                        'privacy controls.',
+                        'privacy controls. Below them, customise which '
+                        'buttons appear in the AppBar, where the menu sits '
+                        'on a narrow screen, and the size of the app window '
+                        'on the desktop.',
                     child: Row(
                       children: [
                         Icon(Icons.person_outline, size: 20),
@@ -266,31 +268,6 @@ class SolidProfileMenuChipState extends State<SolidProfileMenuChip> {
                   ),
                 ),
               );
-
-              // Settings — this app's own preferences, in whichever
-              // sections it offers.
-
-              if (_hasSettings) {
-                items.add(
-                  const PopupMenuItem<String>(
-                    value: 'settings',
-                    child: MarkdownTooltip(
-                      message:
-                          '**Settings**\n\n'
-                          'Customise which buttons appear in the AppBar, '
-                          'where the menu sits on a narrow screen, and the '
-                          'size of the app window on the desktop.',
-                      child: Row(
-                        children: [
-                          Icon(Icons.settings_outlined, size: 20),
-                          SizedBox(width: 12),
-                          Text('Settings'),
-                        ],
-                      ),
-                    ),
-                  ),
-                );
-              }
 
               // Refresh from Pod — only meaningful while signed in, and only
               // when the app says how to reload its data.

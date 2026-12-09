@@ -623,17 +623,18 @@ class SolidThemeToggleConfig {
 
 SolidUI stores user appearance preferences via `SolidPreferencesNotifier`
 and `SolidPreferencesConfig`. These preferences persist across sessions
-using `shared_preferences`. The `SolidPreferencesDialog` is the Settings
-dialogue, with one section per group of settings: AppBar layout, menu
-layout and window size. It is opened from the Settings entry of the
-profile menu, under the avatar on the AppBar, beside Profile — which
-edits the person (display name, avatar, privacy) rather than the app. A
-section appears only where it applies, so an app that turns off
-`showMenuLayoutPreferences`, or one running on the web where there is no
-window to size, simply shows fewer sections.
+using `shared_preferences`. The settings come in sections, one per group
+of settings: AppBar layout, menu layout and window size. They follow the
+profile (display name, avatar, privacy) in the Profile dialogue, opened
+from the Profile entry of the profile menu under the avatar on the
+AppBar. There is no separate Settings entry there to be confused with an
+app's own Settings menu item. A section appears only where it applies, so
+an app that turns off `showMenuLayoutPreferences`, or one running on the
+web where there is no window to size, simply shows fewer sections.
 
-An app with `enableProfile: false` has no profile menu to reach Settings
-through, and keeps a Settings button in the About dialogue instead.
+An app with `enableProfile: false` has no profile menu to reach the
+settings through, and keeps a Settings button in the About dialogue
+instead, opening the same sections in the `SolidPreferencesDialog`.
 
 #### AppBar Layout Preferences
 

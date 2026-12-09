@@ -16,6 +16,7 @@ The package is available from
 
 ## 2.0 Material UI
 
++ Settings follow the profile in the Profile dialog [2.0.2 20261206 gjw]
 + File upload row is icons only, each explained by tooltip [2.0.1 20261130 gjw]
 + Migrate to material_ui so apps must migrate with it [2.0.0 20261121 gjw]
 

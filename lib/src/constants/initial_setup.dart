@@ -1,6 +1,6 @@
 /// Initial setup page constants.
 ///
-// Time-stamp: <Wednesday 2026-04-29 11:16:00 +1000 Graham Williams>
+// Time-stamp: <Tuesday 2026-12-08 13:33:50 +1100 Graham Williams>
 ///
 /// Copyright (C) 2025, Software Innovation Institute, ANU.
 ///
@@ -92,7 +92,7 @@ String initialStructureMsg(String appName, String serverName) {
       'Personal Online Datastore (Pod)$serverClause. '
       'A security key is required to encrypt and protect your data stored '
       'by this app in your Pod. Please remember this security key as it is '
-      'required to access the data created through $appName.';
+      'required to access the data from your Pod.';
 }
 
 /// Message shown when the user's Pod already has an app directory but is

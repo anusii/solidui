@@ -31,28 +31,43 @@ library;
 import 'dart:typed_data';
 
 import 'package:file_picker/file_picker.dart';
+import 'package:markdown_tooltip/markdown_tooltip.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:solidui/src/services/solid_login_status_notifier.dart';
 import 'package:solidui/src/services/solid_profile_notifier.dart';
 import 'package:solidui/src/services/solid_profile_service.dart';
+import 'package:solidui/src/widgets/solid_about_models.dart';
+import 'package:solidui/src/widgets/solid_preferences_sections.dart';
 import 'package:solidui/src/widgets/solid_profile_avatar.dart';
 import 'package:solidui/src/widgets/solid_profile_crop_dialog.dart';
 
 /// A dialog that lets the user upload/change/delete a profile picture and
 /// set a display name. Changes are persisted to the user's Solid Pod, or to
 /// this device when nobody is logged in.
+///
+/// Given a [settingsConfig], the app's settings sections follow the profile
+/// in the same scrolling dialog and are saved with it, so the avatar menu
+/// needs no Settings entry of its own to clash with an app's own Settings.
 
 class SolidProfileEditor extends StatefulWidget {
-  const SolidProfileEditor({super.key});
+  /// The About configuration deciding which settings sections are shown below
+  /// the profile, or null to show none.
+
+  final SolidAboutConfig? settingsConfig;
+
+  const SolidProfileEditor({super.key, this.settingsConfig});
 
   /// Opens the editor as a modal dialog.
 
-  static Future<void> show(BuildContext context) {
+  static Future<void> show(
+    BuildContext context, {
+    SolidAboutConfig? settingsConfig,
+  }) {
     return showDialog(
       context: context,
       barrierDismissible: false,
-      builder: (_) => const SolidProfileEditor(),
+      builder: (_) => SolidProfileEditor(settingsConfig: settingsConfig),
     );
   }
 
@@ -66,6 +81,11 @@ class _SolidProfileEditorState extends State<SolidProfileEditor> {
   bool _avatarRemoved = false;
   bool _isSaving = false;
   late SolidProfilePrivacy _pendingPrivacy;
+
+  // The settings sections hold their own changes until saved.
+
+  final GlobalKey<SolidPreferencesSectionsState> _settings =
+      GlobalKey<SolidPreferencesSectionsState>();
 
   @override
   void initState() {
@@ -83,7 +103,12 @@ class _SolidProfileEditorState extends State<SolidProfileEditor> {
     super.dispose();
   }
 
+  /// The settings sections do not track their changes, so with them shown
+  /// Save is always available.
+
   bool get _hasChanges {
+    if (widget.settingsConfig != null) return true;
+
     final nameChanged =
         _nameController.text.trim() != (solidProfileNotifier.displayName ?? '');
     final avatarChanged =
@@ -134,6 +159,12 @@ class _SolidProfileEditorState extends State<SolidProfileEditor> {
   // Save.
 
   Future<void> _save() async {
+    // 20261206 gjw Settings first: a window size that cannot be used is marked
+    // on its field and the dialog stays open on it, the profile unsaved.
+
+    final settingsSaved = await _settings.currentState?.save() ?? true;
+    if (!settingsSaved || !mounted) return;
+
     setState(() => _isSaving = true);
     try {
       final service = SolidProfileService.instance;
@@ -246,7 +277,12 @@ class _SolidProfileEditorState extends State<SolidProfileEditor> {
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 400),
+        // 20261206 gjw Wider with the settings below, as wide as the Settings
+        // dialogue they come from.
+
+        constraints: BoxConstraints(
+          maxWidth: widget.settingsConfig == null ? 400 : 448,
+        ),
         child: Padding(
           padding: const EdgeInsets.all(24),
           child: Column(
@@ -260,97 +296,153 @@ class _SolidProfileEditorState extends State<SolidProfileEditor> {
               ),
               const SizedBox(height: 24),
 
-              // Avatar preview with action buttons.
-              Stack(
-                alignment: Alignment.center,
-                children: [
-                  if (hasAvatar)
-                    Container(
-                      width: 120,
-                      height: 120,
-                      decoration: BoxDecoration(
-                        shape: BoxShape.circle,
-                        image: DecorationImage(
-                          image: MemoryImage(_pendingAvatar!),
-                          fit: BoxFit.cover,
+              Flexible(
+                child: SingleChildScrollView(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      // Avatar preview with action buttons.
+                      Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          if (hasAvatar)
+                            Container(
+                              width: 120,
+                              height: 120,
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                image: DecorationImage(
+                                  image: MemoryImage(_pendingAvatar!),
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                            )
+                          else
+                            const SolidProfileAvatar(size: 120),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      Wrap(
+                        spacing: 8,
+                        runSpacing: 4,
+                        alignment: WrapAlignment.center,
+                        children: [
+                          TextButton.icon(
+                            onPressed: _isSaving ? null : _pickImage,
+                            icon: const Icon(Icons.upload, size: 18),
+                            label: Text(
+                              hasAvatar ? 'Change Photo' : 'Upload Photo',
+                            ),
+                          ),
+                          if (hasAvatar)
+                            TextButton.icon(
+                              onPressed: _isSaving ? null : _removeAvatar,
+                              icon: Icon(
+                                Icons.delete_outline,
+                                size: 18,
+                                color: theme.colorScheme.error,
+                              ),
+                              label: Text(
+                                'Remove',
+                                style: TextStyle(
+                                  color: theme.colorScheme.error,
+                                ),
+                              ),
+                            ),
+                        ],
+                      ),
+
+                      const SizedBox(height: 20),
+
+                      // Display name input.
+                      TextField(
+                        controller: _nameController,
+                        decoration: InputDecoration(
+                          labelText: 'Display Name',
+                          hintText: 'Enter your display name',
+                          border: OutlineInputBorder(
+                            borderRadius: BorderRadius.circular(12),
+                          ),
+                          prefixIcon: const Icon(Icons.badge_outlined),
                         ),
+                        textCapitalization: TextCapitalization.words,
+                        onChanged: (_) => setState(() {}),
                       ),
-                    )
-                  else
-                    const SolidProfileAvatar(size: 120),
-                ],
-              ),
-              const SizedBox(height: 12),
-              Wrap(
-                spacing: 8,
-                runSpacing: 4,
-                alignment: WrapAlignment.center,
-                children: [
-                  TextButton.icon(
-                    onPressed: _isSaving ? null : _pickImage,
-                    icon: const Icon(Icons.upload, size: 18),
-                    label: Text(hasAvatar ? 'Change Photo' : 'Upload Photo'),
-                  ),
-                  if (hasAvatar)
-                    TextButton.icon(
-                      onPressed: _isSaving ? null : _removeAvatar,
-                      icon: Icon(
-                        Icons.delete_outline,
-                        size: 18,
-                        color: theme.colorScheme.error,
-                      ),
-                      label: Text(
-                        'Remove',
-                        style: TextStyle(color: theme.colorScheme.error),
-                      ),
-                    ),
-                ],
-              ),
 
-              const SizedBox(height: 20),
+                      const SizedBox(height: 16),
 
-              // Display name input.
-              TextField(
-                controller: _nameController,
-                decoration: InputDecoration(
-                  labelText: 'Display Name',
-                  hintText: 'Enter your display name',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  prefixIcon: const Icon(Icons.badge_outlined),
-                ),
-                textCapitalization: TextCapitalization.words,
-                onChanged: (_) => setState(() {}),
-              ),
+                      // Privacy toggle. Defaults to private (encrypted,
+                      // owner-only) so apps that already encrypt user data
+                      // keep the profile private as well. Users may opt in to
+                      // a public profile if they want their display name and
+                      // avatar to be discoverable.
 
-              const SizedBox(height: 16),
+                      //
+                      // 20261009 gjw Logged out, the profile is kept on this
+                      // device and there is no Pod for the choice to apply to.
+                      if (solidLoginStatusNotifier.isLoggedIn)
+                        _buildPrivacySelector(theme)
+                      else
+                        Text(
+                          'Saved on this device. Log in to keep a profile on your Pod.',
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.bodySmall?.copyWith(
+                            color: theme.colorScheme.onSurfaceVariant,
+                          ),
+                        ),
 
-              // Privacy toggle. Defaults to private (encrypted, owner-only)
-              // so apps that already encrypt user data keep the profile
-              // private as well. Users may opt in to a public profile if
-              // they want their display name and avatar to be discoverable.
-
-              //
-              // 20261009 gjw Logged out, the profile is kept on this device and
-              // there is no Pod for the choice to apply to.
-              if (solidLoginStatusNotifier.isLoggedIn)
-                _buildPrivacySelector(theme)
-              else
-                Text(
-                  'Saved on this device. Log in to keep a profile on your Pod.',
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
+                      // 20261206 gjw The app's settings follow the profile,
+                      // scrolling with it, in place of a Settings entry in the
+                      // avatar menu.
+                      if (widget.settingsConfig != null) ...[
+                        const Divider(height: 48),
+                        SizedBox(
+                          width: double.infinity,
+                          child: SolidPreferencesSections(
+                            key: _settings,
+                            showAppBarSection:
+                                widget.settingsConfig!.showLayoutPreferences,
+                            showMenuSection: widget
+                                .settingsConfig!
+                                .showMenuLayoutPreferences,
+                            scaffoldMenuInBottomBar:
+                                widget.settingsConfig!.scaffoldMenuInBottomBar,
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
                 ),
-
+              ),
               const SizedBox(height: 24),
 
               // Action buttons.
               Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
+                  // 20261206 gjw The settings' Default came with them from
+                  // the Settings dialogue. It leaves the profile alone.
+
+                  if (widget.settingsConfig != null) ...[
+                    MarkdownTooltip(
+                      message: '''
+
+                      **Default**
+
+                      Put the settings below the profile back to their
+                      defaults, ready to Save. The profile itself is left as
+                      it is.
+
+                      ''',
+                      child: TextButton(
+                        onPressed: _isSaving
+                            ? null
+                            : () => _settings.currentState?.restoreDefault(),
+                        child: const Text('Default'),
+                      ),
+                    ),
+                    const Spacer(),
+                  ],
                   TextButton(
                     onPressed: _isSaving
                         ? null
