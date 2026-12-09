@@ -1,0 +1,37 @@
+# Changes here will be overwritten by Copier. Change a value with
+# `copier update --data key=value` or by editing it here and running
+# `copier update`.
+_commit: v0.8.14
+_src_path: gh:gjwgit/fluttertmpl
+kind: package
+android: false
+app: solidui
+owner: anusii
+publisher: Software Innovation Institute
+copyright: 2025-2026, Software Innovation Institute
+name: SolidUI
+summary: A UI library for building Solid applications with Flutter
+comment: Flutter UI library for building Solid applications
+keywords:
+- solid
+- pod
+- privacy
+- sovereignty
+- flutter
+categories: []
+install:
+  folder: /var/www/html/web/installers/
+  host: solidcommunity.au
+  prod: true
+  url: https://solidcommunity.au/installers/
+stores: {}
+build: {}
+deb: {}
+snap: {}
+flatpak: null
+windows: {}
+description: |
+  A comprehensive UI library for building Solid based applications
+  with Flutter. SolidUI provides a convenient Scaffold replacement
+  called SolidScaffold to wrap the app, along with responsive
+  navigation components.

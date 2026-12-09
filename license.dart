@@ -1,8 +1,8 @@
-/// App - An app utilsing the `solidpod` and `solidui` packages.
+/// A UI library for building Solid applications with Flutter
 ///
-// Time-stamp: <Wednesday 2025-09-17 09:19:35 +1000 Graham Williams>
+// Time-stamp: <>
 ///
-/// Copyright (C) 2025, Software Innovation Institute ANU
+/// Copyright (C) 2025-2026, Software Innovation Institute
 ///
 /// Licensed under the MIT License (the "License").
 ///
