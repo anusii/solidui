@@ -34,6 +34,7 @@
 
 library;
 
+import 'package:demopod/features/basic_text_editor.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:intl/intl.dart';
@@ -61,7 +62,6 @@ import 'package:demopod/dialogs/alert.dart';
 import 'package:demopod/features/absolute_url_demo.dart';
 import 'package:demopod/features/check_file_encryption.dart';
 import 'package:demopod/features/create_acl_inherited_file.dart';
-import 'package:demopod/features/edit_keyvalue.dart';
 import 'package:demopod/features/file_service.dart';
 import 'package:demopod/features/load_test.dart';
 import 'package:demopod/features/manage_acl_folder.dart';
@@ -70,7 +70,6 @@ import 'package:demopod/features/permission_callback_demo.dart';
 import 'package:demopod/features/read_acl_inherited_file.dart';
 import 'package:demopod/features/view_keys.dart';
 import 'package:demopod/utils/ensure_resource.dart';
-import 'package:demopod/utils/rdf.dart';
 
 /// A widget for the demonstration screen of the application.
 
@@ -167,12 +166,12 @@ class HomeState extends State<Home> with SingleTickerProviderStateMixin {
 
     final fileName = _writeEncrypted ? dataFile : dataFilePlain;
 
-    List<({String key, dynamic value})>? pairs;
+    String fileContent = '';
 
     try {
-      final fileContent = await readPod(fileName);
+      fileContent = await readPod(fileName);
 
-      pairs = await parseTTLStr(fileContent);
+      // pairs = await parseTTLStr(fileContent);
     } on Exception catch (e) {
       debugPrint('Exception: $e');
     }
@@ -180,10 +179,10 @@ class HomeState extends State<Home> with SingleTickerProviderStateMixin {
     await Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => KeyValueEdit(
-          title: 'Basic Key Value Editor',
+        builder: (context) => BasicTextEditor(
+          title: 'Basic Text Editor',
           fileName: fileName,
-          keyValuePairs: pairs,
+          rawContent: fileContent,
           encrypted: _writeEncrypted,
           child: widget,
         ),
