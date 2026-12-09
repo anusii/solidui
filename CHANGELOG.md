@@ -14,6 +14,10 @@ The package is available from
 
 [//]: # (au]&#40;https://solidcommunity.au/docs/solidui&#41;)
 
+## 2.1 Updated solidpod
+
++ Update to solidpod 2.1.0 [2.1.0 20261209 cdawei]
+
 ## 2.0 Material UI
 
 + Settings follow the profile in the Profile dialog [2.0.2 20261206 gjw]
