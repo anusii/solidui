@@ -41,7 +41,7 @@ dependencies:
   intl: ^0.20.3
   loading_indicator: ^4.0.2
   markdown_tooltip: ^1.0.0
-  material_ui: ^1.11.0
+  material_ui: ^1.14.0
   package_info_plus: ^10.2.1
   path: ^1.9.1
   pdf: ^3.13.0

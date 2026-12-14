@@ -30,8 +30,12 @@
 
 library;
 
+// material_ui 1.14.0 added a Material 3 Expressive LoadingIndicator. The one
+// used here is loading_indicator's, whose Indicator enum is part of
+// showAnimationDialog's API, so material_ui's is hidden.
+
 import 'package:loading_indicator/loading_indicator.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart' hide LoadingIndicator;
 
 export 'package:loading_indicator/loading_indicator.dart' show Indicator;
 

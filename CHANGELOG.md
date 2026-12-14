@@ -16,6 +16,7 @@ The package is available from
 
 ## 2.1 Updated solidpod
 
++ Builds with material_ui 1.14 and its LoadingIndicator [2.1.1 20261215 gjw]
 + Update to solidpod 2.1.0 [2.1.0 20261209 cdawei]
 
 ## 2.0 Material UI
