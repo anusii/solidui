@@ -64,8 +64,17 @@ PreferredSizeWidget defaultAppBar(
           // Pop with result from callback.
 
           Navigator.pop(context, getResult());
+        } else if (Navigator.canPop(context)) {
+          // 20261221 gjw Back to the page this one was pushed from.
+          // pushReplacement clears the whole stack, leaving [child] as the
+          // only route, so an app that pushed this page and gave it a child
+          // that pops (rolopod's "Return" page) then popped its last route
+          // to a black screen with nothing to tap.
+
+          Navigator.pop(context);
         } else {
-          // Use the original pushReplacement behaviour.
+          // Nothing to go back to: use the original pushReplacement
+          // behaviour, showing [child] in its place.
 
           pushReplacement(context, child);
         }
