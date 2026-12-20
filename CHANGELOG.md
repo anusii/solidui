@@ -16,6 +16,7 @@ The package is available from
 
 ## 2.1 Updated solidpod
 
++ Sharing pages titled Share and Shared With Me, not demo text [2.1.3 20261221 gjw]
 + Back on a pushed page returns to it, not a blank screen [2.1.2 20261221 gjw]
 + Builds with material_ui 1.14 and its LoadingIndicator [2.1.1 20261215 gjw]
 + Update to solidpod 2.1.0 [2.1.0 20261209 cdawei]

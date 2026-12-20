@@ -74,7 +74,7 @@ part 'grant_permission_ui_state.dart';
 class GrantPermissionUi extends StatefulWidget {
   const GrantPermissionUi({
     this.child,
-    this.title = 'Demonstrating data sharing functionality',
+    this.title = 'Share',
     this.backgroundColor = const Color.fromARGB(255, 210, 210, 210),
     this.showAppBar = true,
     this.isExternalRes = false,

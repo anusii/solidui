@@ -51,7 +51,7 @@ class SharedResourcesUi extends StatefulWidget {
 
   const SharedResourcesUi({
     required this.child,
-    this.title = 'Demonstrating retrieve shared data functionality',
+    this.title = 'Shared With Me',
     this.backgroundColor = const Color.fromARGB(255, 210, 210, 210),
     this.showAppBar = true,
     this.sourceWebId,
