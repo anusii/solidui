@@ -16,7 +16,7 @@ The package is available from
 
 ## 2.2 Login page close button
 
-+ Close button replaces CONTINUE, podOptional for apps without a Pod [2.2.0 20261223 gjw]
++ Close button replaces CONTINUE, new podOptional [2.2.0 20261223 gjw]
 
 ## 2.1 Updated solidpod
 
