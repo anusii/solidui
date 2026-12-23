@@ -14,6 +14,10 @@ The package is available from
 
 [//]: # (au]&#40;https://solidcommunity.au/docs/solidui&#41;)
 
+## 2.2 Login page close button
+
++ Close button replaces CONTINUE, podOptional for apps without a Pod [2.2.0 20261223 gjw]
+
 ## 2.1 Updated solidpod
 
 + Sharing pages titled Share and Shared With Me, not demo text [2.1.3 20261221 gjw]

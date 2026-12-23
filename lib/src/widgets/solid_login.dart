@@ -78,6 +78,7 @@ class SolidLogin extends StatefulWidget {
     this.title = 'Log in to your Solid Pod',
     this.webID = SolidConfig.defaultServerUrl,
     this.link = 'https://solidproject.org',
+    @Deprecated(_continueDeprecation)
     this.continueButtonStyle = const ContinueButtonStyle(),
     this.infoButtonStyle = const InfoButtonStyle(),
     this.loginButtonStyle = const LoginButtonStyle(),
@@ -91,6 +92,7 @@ class SolidLogin extends StatefulWidget {
     this.postLogoutRedirectUris = const [],
     this.autoLogin = true,
     this.skipLogin = false,
+    this.podOptional = true,
     super.key,
   });
 
@@ -111,8 +113,10 @@ class SolidLogin extends StatefulWidget {
 
   final InfoButtonStyle infoButtonStyle;
 
-  /// The style of the CONTINUE button.
+  /// No longer used: CONTINUE is not drawn. The login page's close button
+  /// goes into the app without a Pod instead, when [podOptional].
 
+  @Deprecated(_continueDeprecation)
   final ContinueButtonStyle continueButtonStyle;
 
   /// The style of the CHANGE KEY button.
@@ -138,14 +142,19 @@ class SolidLogin extends StatefulWidget {
   @Deprecated(_requiredDeprecation)
   final bool? required;
 
-  /// Whether the login page offers CONTINUE, into the app without logging in.
+  /// Whether the app can be used without a Pod, all things considered.
   ///
-  /// 20261008 gjw Off by default: the login page shows LOGIN and REGISTER
-  /// unless the app turns CONTINUE on. Being offered CONTINUE also lets the
-  /// user choose to skip the login page from the settings dialogue, even
-  /// when [skipLogin] is false.
+  /// [podOptional] decides, unless the app still passes the deprecated
+  /// [required]: an app that said `required: true` needs a Pod and keeps
+  /// its login page closed, and `required: false` said the same as
+  /// [podOptional] true.
 
-  bool get offersContinue => continueButtonStyle.visible || required == false;
+  bool get usableWithoutPod => required == null ? podOptional : !required!;
+
+  /// Superseded by [usableWithoutPod]. CONTINUE is no longer drawn.
+
+  @Deprecated('Use usableWithoutPod. CONTINUE is no longer drawn.')
+  bool get offersContinue => usableWithoutPod;
 
   /// Directory name to consider when storing app data.
 
@@ -212,6 +221,22 @@ class SolidLogin extends StatefulWidget {
 
   final bool skipLogin;
 
+  /// Whether the app can be used without logging in to a Pod.
+  ///
+  /// When true, the default, the login page has a close button into the app
+  /// without a Pod (unless CONTINUE is shown, which does the same), and the
+  /// settings dialogue offers the choice to skip the login page at start-up.
+  /// An app that cannot work without a Pod sets it false, and its login page
+  /// then has no way past it but to log in.
+  ///
+  /// 20261223 gjw Its own setting, rather than inferred from [skipLogin], so
+  /// an app may decide [skipLogin] at each start-up, say to show the login
+  /// page only once a Pod has been used, and keep the close button on the
+  /// starts it does not skip. It supersedes the deprecated `required: false`,
+  /// which offered the same without saying so.
+
+  final bool podOptional;
+
   @override
   State<SolidLogin> createState() => _SolidLoginState();
 }
@@ -235,7 +260,7 @@ class _SolidLoginState extends State<SolidLogin> with WidgetsBindingObserver {
 
   // Focus nodes for keyboard navigation.
 
-  late final FocusNode _loginFocusNode, _continueFocusNode;
+  late final FocusNode _loginFocusNode;
   late final FocusNode _registerFocusNode,
       _infoFocusNode,
       _serverInputFocusNode;
@@ -291,7 +316,6 @@ class _SolidLoginState extends State<SolidLogin> with WidgetsBindingObserver {
     // Initialise focus nodes for keyboard navigation.
 
     _loginFocusNode = FocusNode(debugLabel: 'loginButton');
-    _continueFocusNode = FocusNode(debugLabel: 'continueButton');
     _registerFocusNode = FocusNode(debugLabel: 'registerButton');
     _infoFocusNode = FocusNode(debugLabel: 'infoButton');
     _serverInputFocusNode = FocusNode(debugLabel: 'serverInput');
@@ -356,7 +380,7 @@ class _SolidLoginState extends State<SolidLogin> with WidgetsBindingObserver {
     var skip = false;
     try {
       skip = await SolidSkipLogin.atStartup(
-        offersContinue: widget.offersContinue,
+        podOptional: widget.usableWithoutPod,
         byDefault: widget.skipLogin,
       );
     } on Object catch (e) {
@@ -547,7 +571,6 @@ class _SolidLoginState extends State<SolidLogin> with WidgetsBindingObserver {
     // Dispose focus nodes to avoid memory leaks.
 
     _loginFocusNode.dispose();
-    _continueFocusNode.dispose();
     _registerFocusNode.dispose();
     _infoFocusNode.dispose();
     _serverInputFocusNode.dispose();
@@ -715,13 +738,6 @@ class _SolidLoginState extends State<SolidLogin> with WidgetsBindingObserver {
       focusNode: _loginFocusNode,
     );
 
-    final continueButton = SolidLoginBuildHelper.buildContinueButton(
-      context: context,
-      style: widget.continueButtonStyle,
-      performContinue: _performContinue,
-      focusNode: _continueFocusNode,
-    );
-
     final infoButton = SolidLoginBuildHelper.buildInfoButton(
       style: widget.infoButtonStyle,
       link: widget.link,
@@ -760,13 +776,6 @@ class _SolidLoginState extends State<SolidLogin> with WidgetsBindingObserver {
       webIdController: webIdController,
       buttons: [
         if (widget.loginButtonStyle.visible) loginButton,
-        // 20261009 gjw The style's own flag, not offersContinue: the builder
-        // returns an empty box when it is off, and an empty box here still
-        // takes a place in the two-per-row grid, pushing REGISTER onto a row
-        // of its own. The deprecated required: false offers CONTINUE only in
-        // the sense of the close button and the settings dialogue.
-
-        if (widget.continueButtonStyle.visible) continueButton,
         if (widget.registerButtonStyle.visible) registerButton,
         if (widget.infoButtonStyle.visible) infoButton,
       ],
@@ -777,18 +786,15 @@ class _SolidLoginState extends State<SolidLogin> with WidgetsBindingObserver {
       tryAnotherAccountButton: tryAnotherAccountButton,
     );
 
-    // 20261009 gjw The close button is the way back into an app that runs
-    // without a Pod when there is no CONTINUE button to tap. It tests the
-    // button's visibility rather than offersContinue, since the deprecated
-    // required: false offers CONTINUE without the button being drawn.
+    // 20261223 gjw The close button is THE way into an app that runs without
+    // a Pod. CONTINUE did the same, was hidden by default and shown by no
+    // app, and is no longer drawn.
 
     final loginPanelDecor = SolidLoginPanel.buildPanelWithThemeToggle(
       panelContent: loginPanelContent,
       currentThemeMode: solidThemeNotifier.themeMode,
       onThemeToggle: _toggleTheme,
-      onClose: SolidSkipLogin.offered && !widget.continueButtonStyle.visible
-          ? _performContinue
-          : null,
+      onClose: SolidSkipLogin.offered ? _performContinue : null,
     );
 
     final loginPanel = SolidLoginPanel.buildCompletePanel(
@@ -806,5 +812,9 @@ class _SolidLoginState extends State<SolidLogin> with WidgetsBindingObserver {
 }
 
 const _requiredDeprecation =
-    'Use continueButtonStyle: ContinueButtonStyle(visible: true) to offer '
-    'CONTINUE. It is hidden by default.';
+    'Use podOptional, which is true by default. An app that needs a Pod sets '
+    'podOptional: false.';
+
+const _continueDeprecation =
+    'CONTINUE is no longer drawn. The login page has a close button into '
+    'the app without a Pod instead, when podOptional is true (the default).';

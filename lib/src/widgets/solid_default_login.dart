@@ -85,8 +85,9 @@ class SolidDefaultLogin extends StatelessWidget {
 
   final LoginButtonStyle? loginButtonStyle;
 
-  /// Optional continue button style.
+  /// No longer used: CONTINUE is not drawn. See [SolidLogin.podOptional].
 
+  @Deprecated(_continueDeprecation)
   final ContinueButtonStyle? continueButtonStyle;
 
   /// Optional register button style.
@@ -114,6 +115,11 @@ class SolidDefaultLogin extends StatelessWidget {
   @Deprecated(_requiredDeprecation)
   final bool? required;
 
+  /// Whether the app can be used without a Pod; passed on to
+  /// [SolidLogin.podOptional].
+
+  final bool podOptional;
+
   /// URL of the app's client profile JSON-LD document. Required parameter.
 
   final String clientId;
@@ -139,13 +145,14 @@ class SolidDefaultLogin extends StatelessWidget {
     this.loginSuccessWidget,
     this.navigateToRootOnSuccess = false,
     this.loginButtonStyle,
-    this.continueButtonStyle,
+    @Deprecated(_continueDeprecation) this.continueButtonStyle,
     this.registerButtonStyle,
     this.infoButtonStyle,
     this.changeKeyButtonStyle,
     this.themeConfig,
     this.snackbarConfig,
     @Deprecated(_requiredDeprecation) this.required,
+    this.podOptional = true,
     required this.clientId,
     required this.redirectUris,
     this.postLogoutRedirectUris = const [],
@@ -172,6 +179,7 @@ class SolidDefaultLogin extends StatelessWidget {
           : ThemeData.light(),
       child: SolidLogin(
         required: required,
+        podOptional: podOptional,
         title: appTitle,
         appDirectory: appDirectory,
         webID: defaultServerUrl,
@@ -179,7 +187,6 @@ class SolidDefaultLogin extends StatelessWidget {
         logo: appLogo ?? SolidConfig.defaultLogo,
         link: appLink ?? '',
         loginButtonStyle: loginButtonStyle ?? const LoginButtonStyle(),
-        continueButtonStyle: continueButtonStyle ?? const ContinueButtonStyle(),
         registerButtonStyle: registerButtonStyle ?? const RegisterButtonStyle(),
         infoButtonStyle: infoButtonStyle ?? const InfoButtonStyle(),
         changeKeyButtonStyle:
@@ -275,5 +282,9 @@ class _RootNavigatorState extends State<_RootNavigator> {
 }
 
 const _requiredDeprecation =
-    'Use continueButtonStyle: ContinueButtonStyle(visible: true) to offer '
-    'CONTINUE. It is hidden by default.';
+    'Use podOptional, which is true by default. An app that needs a Pod sets '
+    'podOptional: false.';
+
+const _continueDeprecation =
+    'CONTINUE is no longer drawn. The login page has a close button into '
+    'the app without a Pod instead, when podOptional is true (the default).';

@@ -75,23 +75,6 @@ class SolidLoginButtons {
     );
   }
 
-  /// Creates a CONTINUE button that skips authentication.
-
-  static Widget buildContinueButton({
-    required ContinueButtonStyle style,
-    required VoidCallback onPressed,
-    FocusNode? focusNode,
-  }) {
-    return PodButton(
-      text: style.text,
-      background: style.background,
-      foreground: style.foreground,
-      tooltip: style.tooltip,
-      onPressed: onPressed,
-      focusNode: focusNode,
-    );
-  }
-
   /// Creates an INFO button that opens an information link.
 
   static Widget buildInfoButton({

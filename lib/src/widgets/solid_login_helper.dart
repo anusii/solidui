@@ -198,9 +198,13 @@ class PodButton extends StatelessWidget {
   }
 }
 
-/// The CONTINUE button, into the app without logging in. Hidden unless the
-/// app asks for it with `visible: true`.
+/// The CONTINUE button, into the app without logging in. No longer drawn:
+/// the login page's close button does the same when `SolidLogin.podOptional`.
 
+@Deprecated(
+  'CONTINUE is no longer drawn. The login page has a close button into '
+  'the app without a Pod instead, when podOptional is true (the default).',
+)
 class ContinueButtonStyle {
   const ContinueButtonStyle({
     this.visible = false,

@@ -1,4 +1,5 @@
-/// Tests for which buttons the SolidLogin page offers.
+/// Tests for which buttons the SolidLogin page offers, and whether it can
+/// be closed into the app without a Pod.
 ///
 /// Copyright (C) 2026, Software Innovation Institute, ANU.
 ///
@@ -33,34 +34,40 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:solidui/solidui.dart';
 
-SolidLogin _login({
-  ContinueButtonStyle continueButtonStyle = const ContinueButtonStyle(),
-  bool? required,
-}) => SolidLogin(
+// 20261223 gjw CONTINUE is no longer drawn. These test what replaced it:
+// whether the app can be used without a Pod, which offers the login page's
+// close button and the settings dialogue's Login Page choice.
+
+SolidLogin _login({bool podOptional = true, bool? required}) => SolidLogin(
   clientId: 'https://example.org/client-profile.jsonld',
   redirectUris: const ['http://localhost:4400/redirect.html'],
-  continueButtonStyle: continueButtonStyle,
+  podOptional: podOptional,
+  // ignore: deprecated_member_use_from_same_package
   required: required,
   child: const SizedBox(),
 );
 
 void main() {
-  test('CONTINUE and INFO are hidden by default', () {
-    expect(_login().offersContinue, isFalse);
+  test('INFO is hidden, LOGIN and REGISTER shown, by default', () {
     expect(const InfoButtonStyle().visible, isFalse);
     expect(const LoginButtonStyle().visible, isTrue);
     expect(const RegisterButtonStyle().visible, isTrue);
   });
 
-  test('CONTINUE is offered when the app turns it on', () {
-    final login = _login(
-      continueButtonStyle: const ContinueButtonStyle(visible: true),
-    );
-    expect(login.offersContinue, isTrue);
+  test('an app can be used without a Pod by default', () {
+    expect(_login().podOptional, isTrue);
+    expect(_login().usableWithoutPod, isTrue);
   });
 
-  test('the deprecated required: false still offers CONTINUE', () {
-    expect(_login(required: false).offersContinue, isTrue);
-    expect(_login(required: true).offersContinue, isFalse);
+  test('an app that needs a Pod says so with podOptional: false', () {
+    expect(_login(podOptional: false).usableWithoutPod, isFalse);
+  });
+
+  test('the deprecated required, when given, still decides', () {
+    expect(_login(required: true).usableWithoutPod, isFalse);
+    expect(
+      _login(podOptional: false, required: false).usableWithoutPod,
+      isTrue,
+    );
   });
 }

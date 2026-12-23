@@ -144,13 +144,13 @@ class SolidAuthHandler {
   // Cached button styles and theme from the app's original SolidLogin widget.
 
   LoginButtonStyle? _cachedLoginButtonStyle;
-  ContinueButtonStyle? _cachedContinueButtonStyle;
   RegisterButtonStyle? _cachedRegisterButtonStyle;
   InfoButtonStyle? _cachedInfoButtonStyle;
   ChangeKeyButtonStyle? _cachedChangeKeyButtonStyle;
   SolidLoginTheme? _cachedThemeConfig;
   SnackbarConfig? _cachedSnackbarConfig;
   bool? _cachedRequired;
+  bool _cachedPodOptional = true;
 
   SolidAuthHandler._internal();
 
@@ -182,6 +182,7 @@ class SolidAuthHandler {
     required List<String> redirectUris,
     List<String> postLogoutRedirectUris = const [],
     LoginButtonStyle? loginButtonStyle,
+    @Deprecated('CONTINUE is no longer drawn, so its style is ignored.')
     ContinueButtonStyle? continueButtonStyle,
     RegisterButtonStyle? registerButtonStyle,
     InfoButtonStyle? infoButtonStyle,
@@ -189,6 +190,7 @@ class SolidAuthHandler {
     SolidLoginTheme? themeConfig,
     SnackbarConfig? snackbarConfig,
     bool? required,
+    bool podOptional = true,
   }) {
     _cachedTitle = title;
     _cachedAppDirectory = appDirectory;
@@ -201,13 +203,13 @@ class SolidAuthHandler {
     _cachedRedirectUris = redirectUris;
     _cachedPostLogoutRedirectUris = postLogoutRedirectUris;
     _cachedLoginButtonStyle = loginButtonStyle;
-    _cachedContinueButtonStyle = continueButtonStyle;
     _cachedRegisterButtonStyle = registerButtonStyle;
     _cachedInfoButtonStyle = infoButtonStyle;
     _cachedChangeKeyButtonStyle = changeKeyButtonStyle;
     _cachedThemeConfig = themeConfig;
     _cachedSnackbarConfig = snackbarConfig;
     _cachedRequired = required;
+    _cachedPodOptional = podOptional;
     _isAutoConfigured = true;
   }
 
@@ -281,13 +283,13 @@ class SolidAuthHandler {
         appLink: _cachedLink ?? _config?.appLink,
         loginSuccessWidget: _config?.loginSuccessWidget ?? _cachedChild,
         loginButtonStyle: _cachedLoginButtonStyle,
-        continueButtonStyle: _cachedContinueButtonStyle,
         registerButtonStyle: _cachedRegisterButtonStyle,
         infoButtonStyle: _cachedInfoButtonStyle,
         changeKeyButtonStyle: _cachedChangeKeyButtonStyle,
         themeConfig: _cachedThemeConfig,
         snackbarConfig: _cachedSnackbarConfig,
         required: _cachedRequired,
+        podOptional: _cachedPodOptional,
         clientId: _cachedClientId ?? _config?.clientId ?? '',
         redirectUris: _cachedRedirectUris ?? _config?.redirectUris ?? [],
         postLogoutRedirectUris: _cachedPostLogoutRedirectUris,

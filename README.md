@@ -1040,8 +1040,9 @@ SolidLogin({
 
   // Authentication
   List<String> postLogoutRedirectUris = const [], // Redirect URIs after logout (optional)
-  bool autoLogin = false,           // Silently restore saved session on startup
-  bool skipLogin = false,           // Start as though CONTINUE was tapped
+  bool autoLogin = true,            // Silently restore saved session on startup
+  bool skipLogin = false,           // Start in the app, without the login page
+  bool podOptional = true,          // App can be used without a Pod
 
   // Appearance
   AssetImage image,                 // Left-panel / background image
@@ -1050,10 +1051,9 @@ SolidLogin({
   String webID,                     // Pre-filled server/WebID field value
   String link = 'https://solidproject.org', // URL opened by the info button
 
-  // Button styles (CONTINUE and INFO are hidden unless visible: true)
+  // Button styles (INFO is hidden unless visible: true)
   LoginButtonStyle loginButtonStyle,
   RegisterButtonStyle registerButtonStyle,
-  ContinueButtonStyle continueButtonStyle,
   InfoButtonStyle infoButtonStyle,
   ChangeKeyButtonStyle changeKeyButtonStyle,
 
@@ -1072,18 +1072,26 @@ SolidLogin({
 valid persisted session is found. Falls back to the login page if no
 session exists or the user has opted out of "Stay signed in".
 
-**Buttons** - the login page shows LOGIN and REGISTER by default. An app
-that can be used without logging in turns CONTINUE on, and INFO opens
-`link`:
+**Buttons** - the login page shows LOGIN and REGISTER by default, and
+INFO, which opens `link`, when asked for:
 
 ```dart
-continueButtonStyle: ContinueButtonStyle(visible: true),
 infoButtonStyle: InfoButtonStyle(visible: true),
 ```
 
-**`skipLogin`** - when `true`, and CONTINUE is on, the app starts as
-though CONTINUE had been tapped. `required: false`, which used to turn
-CONTINUE on, is deprecated but still does so.
+**`podOptional`** - when `true`, the default, the app can be used without
+a Pod: the login page has a close button into the app, and the settings
+dialogue offers to skip the login page at start-up. An app that needs a
+Pod sets `podOptional: false`, and its login page can then only be left
+by logging in. The CONTINUE button, which did the same as the close
+button, is no longer drawn; `continueButtonStyle` is deprecated and
+ignored. The deprecated `required`, when given, still decides.
+
+**`skipLogin`** - when `true`, and the app can be used without a Pod, the
+app starts without showing the login page. A saved session restored by
+`autoLogin` goes straight into the app either way. An app may choose
+`skipLogin` at each start-up, for example to show the login page only
+once a Pod has been used.
 
 ### SolidPopupLogin
 

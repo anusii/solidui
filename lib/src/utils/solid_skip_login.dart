@@ -35,11 +35,18 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// Skip the login page at start-up, going straight into the app exactly as
 /// though the user had tapped CONTINUE.
 ///
-/// Only an app that can be used without a Pod can skip: one that asks to
-/// through `SolidLogin.skipLogin`, or that offers CONTINUE
-/// (`SolidLogin.offersContinue`). `skipLogin` is the app's default, and the
-/// user can override it from the Login Page section of the settings
-/// dialogue. The choice is a device preference, kept in SharedPreferences.
+/// Only an app that can be used without a Pod can skip: one that says so
+/// through `SolidLogin.podOptional` (the default), asks to skip through
+/// `SolidLogin.skipLogin`, or offers CONTINUE (`SolidLogin.offersContinue`).
+/// `skipLogin` is the app's default, and the user can override it from the
+/// Login Page section of the settings dialogue. The choice is a device
+/// preference, kept in SharedPreferences.
+///
+/// 20261223 gjw Whether the app can be used without a Pod is now its own
+/// setting, `podOptional`, rather than inferred from `skipLogin`. An app may
+/// choose `skipLogin` afresh at each start-up, say to show the login page
+/// only once a Pod has been used, and still needs the login page's close
+/// button on the starts it does not skip.
 ///
 /// 20261009 gjw Skipping no longer needs CONTINUE. It used to, so an app
 /// with skipLogin: true but CONTINUE hidden (solidui 1.5.0's default) showed
@@ -82,16 +89,16 @@ class SolidSkipLogin {
   /// Decide, once per run, whether to skip the login page.
   ///
   /// Returns true only on the first call, and only when the app can be used
-  /// without a Pod ([byDefault] or [offersContinue]) and skipping is the
-  /// user's choice or, failing that, the app's default [byDefault].
+  /// without a Pod ([podOptional] or [byDefault]) and skipping is the user's
+  /// choice or, failing that, the app's default [byDefault].
 
   static Future<bool> atStartup({
-    required bool offersContinue,
+    required bool podOptional,
     required bool byDefault,
   }) async {
     if (_decided) return false;
     _decided = true;
-    if (!offersContinue && !byDefault) return false;
+    if (!podOptional && !byDefault) return false;
 
     _appDefault = byDefault;
     final prefs = await SharedPreferences.getInstance();

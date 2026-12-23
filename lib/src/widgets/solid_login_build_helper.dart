@@ -86,25 +86,6 @@ class SolidLoginBuildHelper {
     );
   }
 
-  /// Builds the continue button.
-
-  static Widget buildContinueButton({
-    required BuildContext context,
-    required ContinueButtonStyle style,
-    required Future<void> Function() performContinue,
-    required FocusNode focusNode,
-  }) {
-    if (!style.visible) return const SizedBox.shrink();
-    return FocusTraversalOrder(
-      order: const NumericFocusOrder(2),
-      child: SolidLoginButtons.buildContinueButton(
-        style: style,
-        onPressed: performContinue,
-        focusNode: focusNode,
-      ),
-    );
-  }
-
   /// Builds the info button.
 
   static Widget buildInfoButton({
