@@ -47,6 +47,7 @@ import 'package:solidpod/solidpod.dart'
 
 import 'package:solidui/src/constants/solid_config.dart';
 import 'package:solidui/src/models/snackbar_config.dart';
+import 'package:solidui/src/utils/solid_pod_login_record.dart';
 import 'package:solidui/src/utils/solid_skip_login.dart';
 import 'package:solidui/src/widgets/solid_login_actions.dart';
 import 'package:solidui/src/widgets/solid_login_asset_helper.dart';
@@ -91,7 +92,7 @@ class SolidLogin extends StatefulWidget {
     required this.redirectUris,
     this.postLogoutRedirectUris = const [],
     this.autoLogin = true,
-    this.skipLogin = false,
+    this.skipLogin,
     this.podOptional = true,
     super.key,
   });
@@ -209,17 +210,21 @@ class SolidLogin extends StatefulWidget {
 
   final bool autoLogin;
 
-  /// When true the app starts as though the user had tapped CONTINUE,
-  /// without showing the login page, whether or not CONTINUE is offered
-  /// ([offersContinue]).
+  /// Whether the app starts straight in, without showing the login page.
   ///
-  /// This is the app's default, off unless the app asks for it. Either way
-  /// the user can change it from the settings dialogue. Only the app's
-  /// start-up is skipped: the login page shown on logout, or to log in from
-  /// within the app, always appears, with a close button back into the app
-  /// when CONTINUE is not shown.
+  /// 20261224 gjw Left unset, the default, an app that can be used without
+  /// a Pod ([podOptional]) starts straight in until it has been used with a
+  /// Pod on this device, and from then on shows the login page whenever a
+  /// saved session cannot be restored ([SolidPodLoginRecord]). A session
+  /// that can be restored goes straight in either way ([autoLogin]). True
+  /// always starts straight in, and false always shows the login page.
+  ///
+  /// This is the app's default. Either way the user can change it from the
+  /// settings dialogue. Only the app's start-up is skipped: the login page
+  /// shown on logout, or to log in from within the app, always appears, with
+  /// a close button back into the app.
 
-  final bool skipLogin;
+  final bool? skipLogin;
 
   /// Whether the app can be used without logging in to a Pod.
   ///
@@ -308,6 +313,11 @@ class _SolidLoginState extends State<SolidLogin> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+
+    // 20261224 gjw Before anything reads or notes the Pod login record, so it
+    // is kept under this app's name. See SolidPodLoginRecord.
+
+    SolidPodLoginRecord.useApp(widget.appDirectory);
     solidThemeNotifier.addListener(_onThemeChanged);
 
     // Load the persisted theme preference before the first build.
@@ -379,9 +389,16 @@ class _SolidLoginState extends State<SolidLogin> with WidgetsBindingObserver {
 
     var skip = false;
     try {
+      // 20261224 gjw Unset, skip only until the app has been used with a
+      // Pod, and never for an app that needs one. See SolidPodLoginRecord.
+
+      final byDefault = await SolidPodLoginRecord.skipByDefault(
+        skipLogin: widget.skipLogin,
+        podOptional: widget.usableWithoutPod,
+      );
       skip = await SolidSkipLogin.atStartup(
         podOptional: widget.usableWithoutPod,
-        byDefault: widget.skipLogin,
+        byDefault: byDefault,
       );
     } on Object catch (e) {
       debugPrint('[SolidLogin] could not read the skip preference: $e');

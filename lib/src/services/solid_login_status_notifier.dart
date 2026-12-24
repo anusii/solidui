@@ -32,6 +32,8 @@ import 'package:flutter/foundation.dart';
 
 import 'package:solidpod/solidpod.dart' show getWebId, isUserLoggedIn;
 
+import 'package:solidui/src/utils/solid_pod_login_record.dart';
+
 /// Global notifier broadcasting changes to the Solid login state.
 
 class SolidLoginStatusNotifier extends ChangeNotifier {
@@ -74,6 +76,13 @@ class SolidLoginStatusNotifier extends ChangeNotifier {
         _webId = resolved;
         notifyListeners();
       }
+
+      // 20261224 gjw Every login path, and SolidScaffold at start-up, comes
+      // through here, so this is where a login is recorded for the next
+      // start-up. See SolidPodLoginRecord.
+
+      if (resolved != null) await SolidPodLoginRecord.note();
+
       return resolved;
     } on Object catch (e) {
       debugPrint('SolidLoginStatusNotifier: refreshStatus failed: $e');

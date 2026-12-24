@@ -1041,7 +1041,7 @@ SolidLogin({
   // Authentication
   List<String> postLogoutRedirectUris = const [], // Redirect URIs after logout (optional)
   bool autoLogin = true,            // Silently restore saved session on startup
-  bool skipLogin = false,           // Start in the app, without the login page
+  bool? skipLogin,                  // Start in the app, without the login page
   bool podOptional = true,          // App can be used without a Pod
 
   // Appearance
@@ -1087,11 +1087,23 @@ by logging in. The CONTINUE button, which did the same as the close
 button, is no longer drawn; `continueButtonStyle` is deprecated and
 ignored. The deprecated `required`, when given, still decides.
 
-**`skipLogin`** - when `true`, and the app can be used without a Pod, the
-app starts without showing the login page. A saved session restored by
-`autoLogin` goes straight into the app either way. An app may choose
-`skipLogin` at each start-up, for example to show the login page only
-once a Pod has been used.
+**`skipLogin`** - left unset, the default, an app that can be used
+without a Pod starts straight in until it has been logged in to a Pod on
+this device. From then on it shows the login page whenever a saved
+session cannot be restored, so the user is not quietly carried on
+without the Pod they have been using. `true` always starts straight in
+and `false` always shows the login page. A saved session restored by
+`autoLogin` goes straight into the app either way.
+
+**`SolidPodLoginRecord`** - the record that decides this. solidui notes
+a Pod login whenever it finds one, as a device preference kept under
+`<appDirectory>.podLoginSeen` (or the app's canonical name when
+`appDirectory` is empty) and never cleared, since logging out deletes the
+stored WebID. An app can ask `SolidPodLoginRecord.seen()` itself.
+
+**Login state** - solidui re-exports `isUserLoggedIn` and `getWebId`
+from solidpod, so an app that needs nothing else from solidpod need not
+depend on it.
 
 ### SolidPopupLogin
 

@@ -50,6 +50,7 @@ import 'package:solidui/src/constants/solid_config.dart';
 import 'package:solidui/src/services/solid_login_status_notifier.dart';
 import 'package:solidui/src/utils/network_diagnosis.dart'
     show connectionFailureMessage, diagnoseConnection;
+import 'package:solidui/src/utils/solid_pod_login_record.dart';
 import 'package:solidui/src/widgets/solid_animation_dialog.dart';
 import 'package:solidui/src/widgets/solid_login_auth_handler.dart';
 import 'package:solidui/src/widgets/solid_login_helper.dart';
@@ -502,6 +503,13 @@ class SolidLoginActions {
         return false;
       }
     }
+
+    if (!context.mounted) return false;
+
+    // 20261224 gjw A session carried into the app is a Pod login, recorded
+    // for the next start-up. See SolidPodLoginRecord.
+
+    if (isLoggedIn) await SolidPodLoginRecord.note();
 
     if (!context.mounted) return false;
 

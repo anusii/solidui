@@ -14,6 +14,10 @@ The package is available from
 
 [//]: # (au]&#40;https://solidcommunity.au/docs/solidui&#41;)
 
+## 2.3 Login page once a Pod has been used
+
++ Login page only once a Pod has been used, by default [2.3.0 20261224 gjw]
+
 ## 2.2 Login page close button
 
 + Settings switches sit beside their explanation [2.2.3 20261224 gjw]

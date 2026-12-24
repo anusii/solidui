@@ -149,6 +149,12 @@ export 'src/utils/unsaved_changes_mixin.dart';
 export 'src/utils/solid_pod_helpers.dart'
     show loginIfRequired, getKeyFromUserIfRequired;
 export 'src/utils/web_id_parser.dart';
+export 'src/utils/solid_pod_login_record.dart';
+
+// 20261224 gjw The login state, so an app that otherwise uses nothing from
+// solidpod need not depend on it just to ask whether it is logged in.
+
+export 'package:solidpod/solidpod.dart' show getWebId, isUserLoggedIn;
 
 export 'src/widgets/solid_format_info_card.dart';
 
