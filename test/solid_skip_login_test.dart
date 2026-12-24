@@ -35,6 +35,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:solidui/src/utils/solid_skip_login.dart';
 import 'package:solidui/src/widgets/solid_preferences_dialog.dart';
 import 'package:solidui/src/widgets/solid_settings_login_section.dart';
+import 'package:solidui/src/widgets/solid_settings_switch.dart';
 
 import 'solid_window_size_test.dart' show mockWindow, mockWindowManager;
 
@@ -53,8 +54,11 @@ Future<void> _pump(WidgetTester tester) async {
 /// The value of the Show the login page switch.
 
 bool _shown(WidgetTester tester) => tester
-    .widget<SwitchListTile>(
-      find.widgetWithText(SwitchListTile, 'Show the login page on start-up'),
+    .widget<SolidSettingsSwitch>(
+      find.widgetWithText(
+        SolidSettingsSwitch,
+        'Show the login page on start-up',
+      ),
     )
     .value;
 

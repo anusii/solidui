@@ -31,6 +31,8 @@ library;
 import 'package:markdown_tooltip/markdown_tooltip.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'package:solidui/src/widgets/solid_settings_switch.dart';
+
 /// Choose whether the login page is shown when the app starts, or the app
 /// goes straight in as though CONTINUE had been tapped.
 ///
@@ -75,9 +77,11 @@ class SolidSettingsLoginSection extends StatelessWidget {
             stay signed in.
 
             ''',
-        child: SwitchListTile(
-          contentPadding: EdgeInsets.zero,
-          title: const Text('Show the login page on start-up'),
+        child: SolidSettingsSwitch(
+          title: 'Show the login page on start-up',
+          explanation:
+              'When on, the app opens on its login page. '
+              'When off, it opens straight into its own pages.',
           value: showLoginPage,
           onChanged: onChanged,
         ),
