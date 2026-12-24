@@ -33,6 +33,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:solidpod/solidpod.dart'
     show
         checkResourceStatus,
+        getAppNameVersion,
         getEncKeyPath,
         getFileUrl,
         getWebId,
@@ -203,6 +204,14 @@ Future<bool> getKeyFromUserIfRequired(
 
     final webId = await getWebId();
 
+    // 20261224 gjw Name the app in the prompt. Each app has its own key, so a
+    // user with several apps needs to know which key is being asked for.
+
+    final appName = (await getAppNameVersion()).name;
+    final app = appName.isEmpty
+        ? 'this app'
+        : appName[0].toUpperCase() + appName.substring(1);
+
     const inputKey = 'security_key';
     final formKey = GlobalKey<FormBuilderState>();
 
@@ -225,7 +234,7 @@ Future<bool> getKeyFromUserIfRequired(
     final securityKeyInput = SecurityKeyUI(
       webId: webId,
       title: 'Security Key',
-      message: SecurityStrings.securityKeyPrompt,
+      message: SecurityStrings.securityKeyPrompt(app),
       inputFields: [inputField],
       formKey: formKey,
       submitFunc: (formDataMap) async {

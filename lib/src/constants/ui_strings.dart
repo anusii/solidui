@@ -39,10 +39,14 @@ class SecurityStrings {
 
   static const notLoggedIn = 'Not logged in';
 
-  /// Security key input prompt.
+  /// Security key input prompt, naming [app] since each app keeps its own
+  /// key.
 
-  static const securityKeyPrompt =
-      'Please enter the security key you previously provided for securing your data.';
+  static String securityKeyPrompt(String app) =>
+      'Please enter the security key you previously provided for securing '
+      'your data in $app. Each app has its own security key, and the one you '
+      'set for $app may be different from the security key you use in your '
+      'other Solid apps.';
 
   /// Submit button text.
 
