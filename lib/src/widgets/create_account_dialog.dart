@@ -38,6 +38,7 @@ import 'package:solidpod/solidpod.dart'
 
 import 'package:solidui/src/utils/snack_bar.dart';
 import 'package:solidui/src/widgets/security_key_ui.dart';
+import 'package:solidui/src/widgets/solid_login_helper.dart';
 
 /// Displays a dialog for creating a new account on a Community Solid
 /// Server (CSS v7+).
@@ -65,7 +66,8 @@ Future<bool> createAccountPopup(
 }) async {
   final message =
       'Create a new account on $serverUrl.\n'
-      'Enter an email address, a password, and the name for your new Pod.';
+      'Enter an email address, a password, and the name for your new Pod.\n\n'
+      '$solidServerDisclaimer';
   const emailStr = 'account_email';
   const passwordStr = 'new_password';
   const passwordRepeatStr = 'new_password_repeat';

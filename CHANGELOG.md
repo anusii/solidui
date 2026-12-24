@@ -16,6 +16,7 @@ The package is available from
 
 ## 2.2 Login page close button
 
++ Register warns free Solid servers are at own risk [2.2.1 20261224 gjw]
 + Close button replaces CONTINUE, new podOptional [2.2.0 20261223 gjw]
 
 ## 2.1 Updated solidpod

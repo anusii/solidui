@@ -99,7 +99,8 @@ does not need to know your username or password. The app will use a token from
 the server to establish your secure connection.
 
 ''';
-const String defaultRegisterTooltip = '''
+const String defaultRegisterTooltip =
+    '''
 
 **Register**
 
@@ -111,7 +112,20 @@ freely available servers, commercial servers, and government run servers
 available. See https://solidproject.org/get_a_pod for some available Solid
 servers.
 
+$solidServerDisclaimer
+
 ''';
+
+/// Caution shown wherever a user is about to register for a Pod.
+
+const String solidServerDisclaimer =
+    'Use of any of the free Solid servers is experimental and at your own '
+    'risk. They do not provide any guarantee of the storage of your data, '
+    'the protection of your data from loss, nor the removal of your data, '
+    'though they do their best to do so. All of the solidcommunity.au apps '
+    'store encrypted data, and so your data is well protected on any Solid '
+    'server, but again this is not guaranteed. Commercial Solid servers will '
+    'have their own conditions of support for the hosting of your data.';
 
 const String defaultInfoTooltip = '''
 
